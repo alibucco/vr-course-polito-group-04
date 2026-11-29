@@ -65,3 +65,20 @@ and simple furnishings.
        alt="Apartment reference from Michael Radford's 1984 — second view"
        width="600">
 </p>
+
+## A2 - Textures, assets and lighting
+External Assets
+| Asset or pack | Creator | Source | Used in the project |
+| --- | --- | --- | --- |
+| Old Knife | clintbellanger | [Sketchfab](https://sketchfab.com/3d-models/old-knife-1e87a7112b9e465c9d236bb9debc9048) | Knife |
+| Old used Dinnerware | PNLACARA | [Sketchfab](https://sketchfab.com/3d-models/old-used-dinnerware-43dec63fce444e1080a2a85ababdf472) | Fork |
+| Soviet Old Chair | Skilletik | [Sketchfab](https://sketchfab.com/3d-models/soviet-old-chair-92ce37374bc64229a3caef78e54a5fac) | Chair |
+| Mechanical Table | Mehdi Shahsavan| [Sketchfab](https://sketchfab.com/3d-models/mechanical-table-6da03934179a4347ae835e79bc9fccef) | Table |
+| PlateA | BotondBencsik| [Sketchfab](https://sketchfab.com/3d-models/platea-1ca4e736a7184b628544f07f7d614971) | Plate |
+| An old metal cup | Netiks | [Sketchfab](https://sketchfab.com/3d-models/an-old-metal-cup-880d9ae0c16b4b59a3af97c93e0627a2) | Mug |
+| Kitchen counter with sink | Zlat | [Sketchfab](https://sketchfab.com/3d-models/kitchen-counter-with-sink-ad9518f2a396411b8052d45575201dae) | Sink |
+| Old Kitchen Shelf | Coozy |  [Sketchfab](https://sketchfab.com/3d-models/old-kitchen-shelf-5da9ec510dfe453b8504e5fd206b062c) | Shelf |
+| Gas Stove | Lyskilde | [Sketchfab](https://sketchfab.com/3d-models/gas-stove-056ccf898f9e49acb6e3e370deabf184) | Stove |
+| Pan | Mark.Arthur | [Sketchfab](https://sketchfab.com/3d-models/pan-164c6ec5890f4e349b277e05ca7a5057) | Pan number 1 |
+| Kitchen Pan | Simal Mai | [Sketchfab](https://sketchfab.com/3d-models/kitchen-pan-a7b510c1abd245b08a8f49cc80421fdd) | Pan number 2 | 
+| Rusty Bed | UrNgons | [Sketchfab](https://sketchfab.com/3d-models/rusty-bed-e162e6533b224d769edb54cf55f7a62b) | Bed | 
