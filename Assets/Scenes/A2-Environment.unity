@@ -152,7 +152,7 @@ Transform:
   - {fileID: 1271854747}
   - {fileID: 1990835163}
   - {fileID: 1628830234}
-  - {fileID: 1457479772}
+  - {fileID: 511882556}
   - {fileID: 489364428}
   - {fileID: 661096636}
   - {fileID: 1976996856}
@@ -286,6 +286,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7204230133828276306, guid: db33b27268ae05a4cbbae748173fc97d, type: 3}
   m_PrefabInstance: {fileID: 1968784616494593765}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &511882556 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6061076865381241378, guid: e49e5d5eb6ce523489d3b66eb836ed51, type: 3}
+  m_PrefabInstance: {fileID: 6964854973706813370}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &661096636 stripped
 Transform:
@@ -762,11 +767,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!4 &1457479772 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2003710376450526579, guid: e49e5d5eb6ce523489d3b66eb836ed51, type: 3}
-  m_PrefabInstance: {fileID: 6964854973706813370}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1576726319 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 432383795303703897, guid: 7fc4d65d4fd23c54882d939d0489ea96, type: 3}
@@ -1518,6 +1518,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 543450652077000294}
     m_Modifications:
+    - target: {fileID: 2906235392703880248, guid: 2876a1287b4913e428593f3f91191d8a, type: 3}
+      propertyPath: m_Name
+      value: Pomello
+      objectReference: {fileID: 0}
     - target: {fileID: 5274268092275387788, guid: 2876a1287b4913e428593f3f91191d8a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.31
