@@ -82,3 +82,4 @@ External Assets
 | Pan | Mark.Arthur | [Sketchfab](https://sketchfab.com/3d-models/pan-164c6ec5890f4e349b277e05ca7a5057) | Pan number 1 |
 | Kitchen Pan | Simal Mai | [Sketchfab](https://sketchfab.com/3d-models/kitchen-pan-a7b510c1abd245b08a8f49cc80421fdd) | Pan number 2 | 
 | Rusty Bed | UrNgons | [Sketchfab](https://sketchfab.com/3d-models/rusty-bed-e162e6533b224d769edb54cf55f7a62b) | Bed | 
+| OLD TV(PBR) | Aki_Kato | [Sketchfab](https://sketchfab.com/3d-models/old-tvpbr-6b94c348a89b4ebfa1fc5b0119ad31c9) | Tv |
