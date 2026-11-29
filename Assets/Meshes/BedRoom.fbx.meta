@@ -62,6 +62,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Ottone_Pomello
+    second: {fileID: 2100000, guid: 851af9a52cb164fc982aba4e1fc15b9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Vetro Finestra
     second: {fileID: 2100000, guid: d8a56e7c17e504783b3ef0a8cae5dcbb, type: 2}
   materials:
