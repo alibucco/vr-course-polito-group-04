@@ -299,7 +299,7 @@ GameObject:
   - component: {fileID: 372810427}
   - component: {fileID: 372810426}
   m_Layer: 0
-  m_Name: KnobHighlight
+  m_Name: KnobHighlightDX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -377,6 +377,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 372810422}
   m_Mesh: {fileID: 877429972195025125, guid: 48859df50c637e141b3c73cb909df4a0, type: 3}
+--- !u!1 &462756490 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559173431716773003, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
+  m_PrefabInstance: {fileID: 4603043637520779889}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &462756491 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4571679212472442612, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
+  m_PrefabInstance: {fileID: 4603043637520779889}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &462756494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462756490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ab11c85c69184f51bac23cc7fc0c51d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TVKnobInteractable
+  focusHighlight: {fileID: 1962632665}
+  screenRenderer: {fileID: 1142798195}
+  flickerColor: {r: 1, g: 0, b: 0, a: 1}
+  flickerDuration: 0.12
+  baseColorBlend: 0
+  emissionIntensity: 1.5
+  localRotationAxis: {x: 0, y: 1, z: 0}
+  degreesPerStep: 20
+  rotationSpeed: 240
+  minimumStep: -4
+  maximumStep: 4
+--- !u!65 &462756495
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462756490}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 8.611141, y: 4.911507, z: 8.059751}
+  m_Center: {x: 0.001546994, y: 0.9976994, z: -0.236467}
 --- !u!4 &489364428 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7204230133828276306, guid: db33b27268ae05a4cbbae748173fc97d, type: 3}
@@ -401,6 +455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   playerCamera: {fileID: 1140664520}
   interactionDistance: 2
+  interactionRadius: 0.45
 --- !u!4 &661096636 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3042571761086371816, guid: f60dac3aa9db4fe4cac32b4631e7a568, type: 3}
@@ -691,6 +746,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 9005220659476430821, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
   m_PrefabInstance: {fileID: 1099437705}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1142798195 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1823664863846046035, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
+  m_PrefabInstance: {fileID: 4603043637520779889}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1169447241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -912,6 +972,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TVKnobInteractable
   focusHighlight: {fileID: 372810422}
+  screenRenderer: {fileID: 1142798195}
+  flickerColor: {r: 1, g: 0, b: 0, a: 1}
+  flickerDuration: 0.12
+  baseColorBlend: 0.1
+  emissionIntensity: 1.5
   localRotationAxis: {x: 0, y: 1, z: 0}
   degreesPerStep: 20
   rotationSpeed: 240
@@ -936,8 +1001,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.395229, y: 22.783825, z: 8.376034}
-  m_Center: {x: -0.4047303, y: -1.1142075, z: -1.6880124}
+  m_Size: {x: 7.091491, y: 8.150959, z: 8.754467}
+  m_Center: {x: -1.9356153, y: -2.5469947, z: -0.20529884}
 --- !u!4 &1576726319 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 432383795303703897, guid: 7fc4d65d4fd23c54882d939d0489ea96, type: 3}
@@ -953,6 +1018,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3711760332350680044, guid: 583c8fc7d348a49459a6057a5db1331a, type: 3}
   m_PrefabInstance: {fileID: 3105028254422146920}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1962632665
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1962632666}
+  - component: {fileID: 1962632668}
+  - component: {fileID: 1962632667}
+  m_Layer: 0
+  m_Name: KnobHighlightSX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1962632666
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962632665}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.1499999, y: 1.1499999, z: 1.1499999}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462756491}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1962632667
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962632665}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e749b02c3216341a9a279c754c6bf5ce, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1962632668
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1962632665}
+  m_Mesh: {fileID: 877429972195025125, guid: 48859df50c637e141b3c73cb909df4a0, type: 3}
 --- !u!4 &1976996856 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6758108346817503766, guid: b702c4e943f55494b816c10d4e8c168a, type: 3}
@@ -2463,6 +2618,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5410927025987586340, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
       insertIndex: -1
       addedObject: {fileID: 372810423}
+    - targetCorrespondingSourceObject: {fileID: 4571679212472442612, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1962632666}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7079074935057128509, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
       insertIndex: -1
@@ -2470,6 +2628,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7079074935057128509, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1424526479}
+    - targetCorrespondingSourceObject: {fileID: 559173431716773003, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 462756495}
+    - targetCorrespondingSourceObject: {fileID: 559173431716773003, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 462756494}
   m_SourcePrefab: {fileID: 100100000, guid: 15f96059034a04243a70f86d88fd2739, type: 3}
 --- !u!4 &4720299703388131473 stripped
 Transform:

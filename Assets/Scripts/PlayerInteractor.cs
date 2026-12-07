@@ -12,6 +12,7 @@ public class PlayerInteractor: MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
     [SerializeField] private float interactionDistance = 2f;
+    [SerializeField] private float interactionRadius = 0.15f;
 
     private IInteractable currentInteractable;
     private IScrollInteractable currentScrollable;
@@ -60,7 +61,11 @@ public class PlayerInteractor: MonoBehaviour
             playerCamera.transform.forward
         );
 
-        RaycastHit[] hits = Physics.RaycastAll(ray, interactionDistance);
+        RaycastHit[] hits = Physics.SphereCastAll(
+            ray,
+            interactionRadius,
+            interactionDistance
+        );
 
         foreach (RaycastHit hit in hits)
         {
