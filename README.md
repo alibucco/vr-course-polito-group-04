@@ -82,4 +82,7 @@ External Assets
 | Pan | Mark.Arthur | [Sketchfab](https://sketchfab.com/3d-models/pan-164c6ec5890f4e349b277e05ca7a5057) | Pan number 1 |
 | Kitchen Pan | Simal Mai | [Sketchfab](https://sketchfab.com/3d-models/kitchen-pan-a7b510c1abd245b08a8f49cc80421fdd) | Pan number 2 | 
 | Rusty Bed | UrNgons | [Sketchfab](https://sketchfab.com/3d-models/rusty-bed-e162e6533b224d769edb54cf55f7a62b) | Bed | 
-| OLD TV(PBR) | Aki_Kato | [Sketchfab](https://sketchfab.com/3d-models/old-tvpbr-6b94c348a89b4ebfa1fc5b0119ad31c9) | Tv |
+| Folded Wrinkled Paper | pozo3d | [Sketchfab](https://sketchfab.com/3d-models/folded-wrinkled-paper-9a1d10ebb9a241ffa37b6f6df4adc1f0?utm_source=chatgpt.com) | Map |
+| Generic Historical Hardback Book | cedeon | [Sketchfab](https://sketchfab.com/3d-models/generic-historical-hardback-book-0283a4e6c0364efc812e11ac5473137c) | BooK |
+| Polaroid Photo Sample | Edoardo Galati | [Sketchfab](https://sketchfab.com/3d-models/polaroid-photo-sample-fe1d05e189dc4da197f6ba2717abe182) | Polaroid Photo |
+| broken mirror | morff | [Sketchfab](https://sketchfab.com/3d-models/broken-mirror-5542db6ae060468f8f8525842546aec7) | Mirror |
