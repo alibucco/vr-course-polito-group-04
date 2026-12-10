@@ -2,9 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public interface IScrollInteractable: IInteractable
+public interface IScrollInteractable: IFocusableInteractable
 {
-    void SetFocused(bool isFocused);
     void Scroll(float direction);
 }
 
@@ -12,10 +11,12 @@ public class PlayerInteractor: MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
     [SerializeField] private float interactionDistance = 2f;
-    [SerializeField] private float interactionRadius = 0.15f;
+    [SerializeField] private float interactionRadius = 0.45f;
 
     private IInteractable currentInteractable;
+    private IFocusableInteractable currentFocusable;
     private IScrollInteractable currentScrollable;
+    private IClickInteractable currentClickable;
 
     private void Awake()
     {
@@ -29,6 +30,7 @@ public class PlayerInteractor: MonoBehaviour
     {
         UpdateFocus();
         ReadScroll();
+        ReadClick();
     }
 
     private void UpdateFocus()
@@ -40,17 +42,19 @@ public class PlayerInteractor: MonoBehaviour
             return;
         }
 
-        if (currentScrollable != null)
+        if (currentFocusable != null)
         {
-            currentScrollable.SetFocused(false);
+            currentFocusable.SetFocused(false);
         }
 
         currentInteractable = nextInteractable;
+        currentFocusable = currentInteractable as IFocusableInteractable;
         currentScrollable = currentInteractable as IScrollInteractable;
+        currentClickable = currentInteractable as IClickInteractable;
 
-        if (currentScrollable != null)
+        if (currentFocusable != null)
         {
-            currentScrollable.SetFocused(true);
+            currentFocusable.SetFocused(true);
         }
     }
 
@@ -96,6 +100,19 @@ public class PlayerInteractor: MonoBehaviour
         if (Mathf.Abs(scrollY) > 0.01f)
         {
             currentScrollable.Scroll(Mathf.Sign(scrollY));
+        }
+    }
+
+    private void ReadClick()
+    {
+        if (currentClickable == null || Mouse.current == null)
+        {
+            return;
+        }
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            currentClickable.Interact();
         }
     }
 }
