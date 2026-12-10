@@ -73,7 +73,7 @@ External Assets
 | Old Knife | clintbellanger | [Sketchfab](https://sketchfab.com/3d-models/old-knife-1e87a7112b9e465c9d236bb9debc9048) | Knife |
 | Old used Dinnerware | PNLACARA | [Sketchfab](https://sketchfab.com/3d-models/old-used-dinnerware-43dec63fce444e1080a2a85ababdf472) | Fork |
 | Soviet Old Chair | Skilletik | [Sketchfab](https://sketchfab.com/3d-models/soviet-old-chair-92ce37374bc64229a3caef78e54a5fac) | Chair |
-| Mechanical Table | Mehdi Shahsavan| [Sketchfab](https://sketchfab.com/3d-models/mechanical-table-6da03934179a4347ae835e79bc9fccef) | Table |
+| Mechanical Table | Mehdi Shahsavan| [Sketchfab](https://sketchfab.com/3d-models/mechanical-table-6da03934179a4347ae835e79bc9fccef) | Desk |
 | PlateA | BotondBencsik| [Sketchfab](https://sketchfab.com/3d-models/platea-1ca4e736a7184b628544f07f7d614971) | Plate |
 | An old metal cup | Netiks | [Sketchfab](https://sketchfab.com/3d-models/an-old-metal-cup-880d9ae0c16b4b59a3af97c93e0627a2) | Mug |
 | Kitchen counter with sink | Zlat | [Sketchfab](https://sketchfab.com/3d-models/kitchen-counter-with-sink-ad9518f2a396411b8052d45575201dae) | Sink |
@@ -86,3 +86,4 @@ External Assets
 | Generic Historical Hardback Book | cedeon | [Sketchfab](https://sketchfab.com/3d-models/generic-historical-hardback-book-0283a4e6c0364efc812e11ac5473137c) | BooK |
 | Polaroid Photo Sample | Edoardo Galati | [Sketchfab](https://sketchfab.com/3d-models/polaroid-photo-sample-fe1d05e189dc4da197f6ba2717abe182) | Polaroid Photo |
 | broken mirror | morff | [Sketchfab](https://sketchfab.com/3d-models/broken-mirror-5542db6ae060468f8f8525842546aec7) | Mirror |
+| Old table | EricKos | [Sketchfab](https://sketchfab.com/3d-models/old-table-c1391f05e2a046ef9bd91945caf75fb8?utm_source=chatgpt.com) | Table |
