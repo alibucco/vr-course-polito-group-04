@@ -79,7 +79,7 @@ External Assets
 - **Sensor:** A `SphereCastAll` projected from the first-person camera detects interactables in front of the player. The small radius makes targeting small objects practical without removing the need to look at them.
 - **Signifier:** Inspectable evidence uses a red Fresnel edge glow while targeted. Narrative reveal objects deliberately avoid this generic cue: the mirror is found as part of the room investigation, while the mattress is intended to be signalled by an ultraviolet clue.
 - **Contract:** `IInteractable`, extended by focus, click, and scroll interfaces. `PlayerInteractor` only communicates through these contracts, without checking concrete object types.
-- **Feedback:** Each interaction confirms itself through a visible state change: the television knob rotates and produces a red screen flicker; the door swings open; the mirror slides aside; the mattress lifts to expose a hidden book; and evidence moves into the centre of the player's view with a dossier panel.
+- **Feedback:** Each interaction confirms itself through a visible state change: the television knob rotates and produces a red screen flicker; the door swings open; the desk drawers slide outward; the mirror slides aside; the mattress lifts to expose a hidden book; and evidence moves into the centre of the player's view with a dossier panel.
 
 ### Interactable objects (non-VR projects)
 
@@ -87,6 +87,8 @@ External Assets
 | --- | --- | --- | --- |
 | Television knob | `TVKnobInteractable` | Target it and scroll with the mouse wheel or trackpad | The knob rotates through discrete steps and triggers a red flicker on the television screen. |
 | Door | `DoorInteractable` | Target it and left-click | The door swings open from its hinge and can be clicked again to close. |
+| Left desk drawer | `DrawerInteractable` | Target it and left-click | The left drawer slides outward; click again to return it to its closed position. |
+| Right desk drawer | `DrawerInteractable` | Target it and left-click | The right drawer slides outward; click again to return it to its closed position. |
 | Mirror | `MirrorRevealInteractable` | Target it and left-click | The mirror slides aside, revealing a concealed Polaroid. |
 | Polaroid | `InspectableInteractable` | Target it and left-click; press `Esc` to return | The complete 3D Polaroid moves into the centre of the player's view and displays a Ministry evidence dossier. |
 | Map | `InspectableInteractable` | Hold `C` to crouch beneath the central table, then left-click; press `Esc` to return | The hidden 3D map moves into the inspection view and displays its own dossier. |

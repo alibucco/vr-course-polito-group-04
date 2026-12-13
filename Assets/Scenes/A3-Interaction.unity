@@ -1858,7 +1858,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 170, y: 270}
+  m_SizeDelta: {x: 200, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1233357392
 MonoBehaviour:
@@ -1965,6 +1965,46 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 114277585620434895, guid: a1c8f5b2a9717fa44a287ddf692a78b0, type: 3}
   m_PrefabInstance: {fileID: 1492861251}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1271790741 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8582602082403016229, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
+  m_PrefabInstance: {fileID: 4487810942046800692}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1271790743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271790741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d30eb8f592416d80264562dac9c6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawerInteractable
+  openOffset: {x: 0, y: 0, z: 25}
+  moveSpeed: 15
+--- !u!65 &1271790744
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271790741}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 67.383286, y: 14.979806, z: 37.541706}
+  m_Center: {x: -1.1727339, y: 0.036808588, z: -13.590202}
 --- !u!4 &1271854747 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2245130158408593555, guid: 27f41ac214d14a349b2bf34526a77fe9, type: 3}
@@ -2005,8 +2045,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -150, y: -200}
-  m_SizeDelta: {x: 200, y: 300}
+  m_AnchoredPosition: {x: -180, y: -200}
+  m_SizeDelta: {x: 250, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1313617776
 MonoBehaviour:
@@ -2021,7 +2061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.7058824}
+  m_Color: {r: 0.16981131, g: 0.16981131, b: 0.16981131, a: 0.6666667}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2238,6 +2278,46 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.10391541, y: 2.9876883, z: 3.3873498}
   m_Center: {x: -0.023770966, y: 1.4938442, z: -1.5859889}
+--- !u!1 &1514966546 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2673971787593153724, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
+  m_PrefabInstance: {fileID: 4487810942046800692}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1514966548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514966546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9d30eb8f592416d80264562dac9c6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawerInteractable
+  openOffset: {x: 0, y: 0, z: 25}
+  moveSpeed: 15
+--- !u!65 &1514966549
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514966546}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 67.3833, y: 14.979806, z: 37.541706}
+  m_Center: {x: 0.4905131, y: 0.16678292, z: -13.725098}
 --- !u!1 &1530336540
 GameObject:
   m_ObjectHideFlags: 0
@@ -5728,7 +5808,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8582602082403016229, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1271790744}
+    - targetCorrespondingSourceObject: {fileID: 8582602082403016229, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1271790743}
+    - targetCorrespondingSourceObject: {fileID: 2673971787593153724, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1514966549}
+    - targetCorrespondingSourceObject: {fileID: 2673971787593153724, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1514966548}
   m_SourcePrefab: {fileID: 100100000, guid: ff9539856dbd6e74485ffd8601cb50eb, type: 3}
 --- !u!4 &4540524008776599488
 Transform:
