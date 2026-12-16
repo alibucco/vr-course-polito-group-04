@@ -436,7 +436,8 @@ PrefabInstance:
       value: Room101
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 736710187629204075, guid: 71349daa5fad5475591b0232c7fa6ba6, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 71349daa5fad5475591b0232c7fa6ba6, type: 3}
