@@ -8,39 +8,19 @@
 
 ### WELCOME, RECRUIT.
 
-*1984: Memory Hole* is a first-person educational desktop experience inspired
-by George Orwell's *1984*. Made for students approaching the novel's questions of
-surveillance, censorship, and truth, it trades explanation for participation.
-Instead of observing Oceania from a safe distance, players enter a
-government-run training simulation and learn the logic of the regime from
-within. The experience is designed for PC desktop, with first-person
-navigation through keyboard and mouse controls.
+*1984: Thinkpol* is a first-person educational desktop experience, designed for students and newcomers to George Orwell’s *1984*. It does not ask players to rebel against the Party. Instead, it places them inside its machinery and asks them to become one of the people who keeps it alive.
+The experience unfolds through a sequence of Ministry simulations, each set in a different environment and focused on a different form of oppression. At first, every task appears routine: follow instructions, inspect the space, complete the procedure. As players move from one simulation to the next, however, they slowly discover what those procedures mean for the people subjected to them.
+Rooms, objects, sounds, and traces left behind become pieces of someone else’s life. A private memory can become evidence; a hidden object can become a crime. Players explore these environments, interact with what they find, make choices, and carry out actions that become increasingly difficult to accept.
+The spaces are cold, brutalist, and almost empty. Concrete walls, isolated lights, red accents, telescreens, and cameras create the feeling that privacy has already disappeared. Recorded announcements, Ministry messages, and impersonal evaluations make every action feel watched and judged.
 
-They are a Ministry of Truth recruit. Their task is to inspect a sequence of
-domestic and bureaucratic spaces, scanning each room for the traces of thought
-crime. A diary with blank pages, an unretouched photograph, or a piece of real
-chocolate can become evidence of rebellion. Each anomaly is selected and
-digitally “vaporised” from the simulation.
+Each simulation raises the emotional stakes. What begins as obedience becomes discomfort; what seems like duty becomes complicity. By embodying an agent of the oppressive system, players experience Orwell’s world not only as a dystopia to study, but as a place where fear, control, and the loss of humanity can be felt from within.
 
-The spaces are monochrome, brutalist, and almost empty: worn concrete, sparse
-pools of light, red accents, telescreens, and cameras make the world feel
-always awake. There is no frenetic action. The tension comes from quiet
-exploration, the weight of being watched, and the cold routine of following
-orders. When a room is purged, it dissolves into black. Impersonal performance
-assessments and Newspeak slogans appear before the next simulation begins.
 
-The experience teaches through inverse psychology. To progress, users must
-carry out the censorship they are meant to question. Through exploration,
-object interaction, and the discomfort of complicity, they encounter how the
-Party rewrites reality, destroys evidence, and normalises obedience. *1984:
-Memory Hole* aims to make the anxiety, isolation, and moral unease of *1984*
-feel personal.
-
-## A0 — WORKING DOCUMENT
+## Assignment 0: WORKING DOCUMENT
 
 [Open the living A0 document](https://docs.google.com/document/d/1eLbUYFEiOthodwEE9L-YCi8bgh6uRNUWNQqJSzcR38c/edit?usp=sharing)
 
-## A1 — Blockout reference
+## Assignment 1: Blockout reference
 
 For A1, the team will block out the apartment room shown in the three
 references below, drawn from the graphic novel by Derrien and Torregrossa
@@ -65,3 +45,56 @@ and simple furnishings.
        alt="Apartment reference from Michael Radford's 1984 — second view"
        width="600">
 </p>
+
+## Assignment 2: Textures, assets and lighting
+External Assets
+| Asset or pack | Creator | Source | Used in the project |
+| --- | --- | --- | --- |
+| Old Knife | clintbellanger | [Sketchfab](https://sketchfab.com/3d-models/old-knife-1e87a7112b9e465c9d236bb9debc9048) | Knife |
+| Old used Dinnerware | PNLACARA | [Sketchfab](https://sketchfab.com/3d-models/old-used-dinnerware-43dec63fce444e1080a2a85ababdf472) | Fork |
+| Soviet Old Chair | Skilletik | [Sketchfab](https://sketchfab.com/3d-models/soviet-old-chair-92ce37374bc64229a3caef78e54a5fac) | Chair |
+| Mechanical Table | Mehdi Shahsavan| [Sketchfab](https://sketchfab.com/3d-models/mechanical-table-6da03934179a4347ae835e79bc9fccef) | Desk |
+| PlateA | BotondBencsik| [Sketchfab](https://sketchfab.com/3d-models/platea-1ca4e736a7184b628544f07f7d614971) | Plate |
+| An old metal cup | Netiks | [Sketchfab](https://sketchfab.com/3d-models/an-old-metal-cup-880d9ae0c16b4b59a3af97c93e0627a2) | Mug |
+| Kitchen counter with sink | Zlat | [Sketchfab](https://sketchfab.com/3d-models/kitchen-counter-with-sink-ad9518f2a396411b8052d45575201dae) | Sink |
+| Old Kitchen Shelf | Coozy |  [Sketchfab](https://sketchfab.com/3d-models/old-kitchen-shelf-5da9ec510dfe453b8504e5fd206b062c) | Shelf |
+| Gas Stove | Lyskilde | [Sketchfab](https://sketchfab.com/3d-models/gas-stove-056ccf898f9e49acb6e3e370deabf184) | Stove |
+| Pan | Mark.Arthur | [Sketchfab](https://sketchfab.com/3d-models/pan-164c6ec5890f4e349b277e05ca7a5057) | Pan number 1 |
+| Kitchen Pan | Simal Mai | [Sketchfab](https://sketchfab.com/3d-models/kitchen-pan-a7b510c1abd245b08a8f49cc80421fdd) | Pan number 2 | 
+| Rusty Bed | UrNgons | [Sketchfab](https://sketchfab.com/3d-models/rusty-bed-e162e6533b224d769edb54cf55f7a62b) | Bed | 
+| Folded Wrinkled Paper | pozo3d | [Sketchfab](https://sketchfab.com/3d-models/folded-wrinkled-paper-9a1d10ebb9a241ffa37b6f6df4adc1f0?utm_source=chatgpt.com) | Map |
+| Generic Historical Hardback Book | cedeon | [Sketchfab](https://sketchfab.com/3d-models/generic-historical-hardback-book-0283a4e6c0364efc812e11ac5473137c) | BooK |
+| Polaroid Photo Sample | Edoardo Galati | [Sketchfab](https://sketchfab.com/3d-models/polaroid-photo-sample-fe1d05e189dc4da197f6ba2717abe182) | Polaroid Photo |
+| broken mirror | morff | [Sketchfab](https://sketchfab.com/3d-models/broken-mirror-5542db6ae060468f8f8525842546aec7) | Mirror |
+| Old table | EricKos | [Sketchfab](https://sketchfab.com/3d-models/old-table-c1391f05e2a046ef9bd91945caf75fb8?utm_source=chatgpt.com) | Table |
+
+## Assignment 3: Interaction
+
+**Scene to open:** `Assets/Scenes/A3-Interaction.unity`  
+**Setup:** Single scene. The scene carries forward the furnished apartment environment and lighting developed for A2.  
+**Project type:** Desktop
+
+### Four decisions
+
+- **Sensor:** A `SphereCastAll` projected from the first-person camera detects interactables in front of the player. The small radius makes targeting small objects practical without removing the need to look at them.
+- **Signifier:** Inspectable evidence uses a red Fresnel edge glow while targeted. Narrative reveal objects deliberately avoid this generic cue: the mirror is found as part of the room investigation, while the mattress is intended to be signalled by an ultraviolet clue.
+- **Contract:** `IInteractable`, extended by focus, click, and scroll interfaces. `PlayerInteractor` only communicates through these contracts, without checking concrete object types.
+- **Feedback:** Each interaction confirms itself through a visible state change: the television knob rotates and produces a red screen flicker; the door swings open; the desk drawers slide outward; the mirror slides aside; the mattress lifts to expose a hidden book; and evidence moves into the centre of the player's view with a dossier panel.
+
+### Interactable objects (non-VR projects)
+
+| Object | Class | How to trigger it | What happens |
+| --- | --- | --- | --- |
+| Television knob | `TVKnobInteractable` | Target it and scroll with the mouse wheel or trackpad | The knob rotates through discrete steps and triggers a red flicker on the television screen. |
+| Door | `DoorInteractable` | Target it and left-click | The door swings open from its hinge and can be clicked again to close. |
+| Left desk drawer | `DrawerInteractable` | Target it and left-click | The left drawer slides outward; click again to return it to its closed position. |
+| Right desk drawer | `DrawerInteractable` | Target it and left-click | The right drawer slides outward; click again to return it to its closed position. |
+| Mirror | `MirrorRevealInteractable` | Target it and left-click | The mirror slides aside, revealing a concealed Polaroid. |
+| Polaroid | `InspectableInteractable` | Target it and left-click; press `Esc` to return | The complete 3D Polaroid moves into the centre of the player's view and displays a Ministry evidence dossier. |
+| Map | `InspectableInteractable` | Hold `C` to crouch beneath the central table, then left-click; press `Esc` to return | The hidden 3D map moves into the inspection view and displays its own dossier. |
+| Mattress | `MattressRevealInteractable` | Target the mattress and left-click | The mattress and blanket lift together, exposing the concealed book below. |
+| Book | `InspectableInteractable` | Reveal it by lifting the mattress, then left-click; press `Esc` to return | The prohibited book moves into the inspection view and displays its evidence dossier. |
+
+### Notes for the reviewer
+
+Use the desktop first-person controller. The television uses mouse-wheel/trackpad scrolling; evidence, the door, and reveal objects use the left mouse button. Hold `C` to crouch below the central table. `Esc` closes an active evidence inspection. The interaction sequence deliberately progresses from environmental discoveries (mirror, mattress) to inspectable pieces of evidence (Polaroid, map, book).
