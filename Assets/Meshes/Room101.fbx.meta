@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Cemento Corridoi
+    second: {fileID: 2100000, guid: 9680d759ef8d347d58baa9c8b7e64c06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Cemento Pareti
     second: {fileID: 2100000, guid: cc1c72a08e5b64c46b68a25ffbde55f8, type: 2}
   - first:
@@ -17,8 +22,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Cemento Pavimento Corridoio
+    second: {fileID: 2100000, guid: 6fcc946d1617743af8d72af117557d3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Cemento Soffitto
     second: {fileID: 2100000, guid: d245ed9d35caf4897960f4519fd0ce01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cemento Soffitto Corridoio
+    second: {fileID: 2100000, guid: 68f23559701eb4affa4916a34511bac4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -47,8 +62,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Metallo Nero Porta Prigioni
+    second: {fileID: 2100000, guid: 052b17a2fe4b443a8a7e66d09fc96696, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Metallo Nero Telaio
     second: {fileID: 2100000, guid: 1aa98e283d3984c91bb1a2b5cb3301e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metallo Porte Prigioni
+    second: {fileID: 2100000, guid: c027d4622481f4d948280180a9e03496, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
