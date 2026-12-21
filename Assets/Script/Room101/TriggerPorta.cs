@@ -2,15 +2,16 @@ using UnityEngine;
 
 public class TriggerPorta : MonoBehaviour
 {
+    public enum Azione { Apri, Chiudi }
+
     public PortaScorrevole porta;
+    public Azione azione = Azione.Apri;
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player")) porta.Apri();
-    }
+        if (!other.CompareTag("Player")) return;
 
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player")) porta.Chiudi();
+        if (azione == Azione.Apri) porta.Apri();
+        else porta.Chiudi();
     }
 }
