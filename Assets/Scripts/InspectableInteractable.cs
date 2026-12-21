@@ -3,9 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Generic click-to-inspect interaction for evidence objects.
-/// Each object can supply its own mesh-shaped highlight, presentation text,
-/// and visual tuning while sharing the same interaction behaviour.
+/// Shared evidence interaction: focus report, inspection, drop and collection.
 /// </summary>
 public class InspectableInteractable : MonoBehaviour, IClickInteractable
 {
@@ -20,22 +18,61 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     [TextArea(4, 12)]
     [SerializeField] private string reportContent;
 
+    [Header("Inspection choice prompt")]
+    [TextArea(2, 4)]
+    [SerializeField] private string inspectionChoicePrompt =
+        "<color=#FF4040><b>[E]</b> CONFISCATE FOR DISPOSAL</color>\n" +
+        "<color=#A52A36><b>[ESC]</b> LEAVE EVIDENCE</color>";
+
     [Header("Inspection movement")]
     [SerializeField] private float transitionSpeed = 6f;
     [SerializeField] private float inspectionScaleMultiplier = 1.6f;
     [SerializeField] private Vector3 inspectionPositionOffset;
     [SerializeField] private Vector3 inspectionRotationOffset;
 
+    [Header("Carried view")]
+    [SerializeField] private Vector3 carryPositionOffset;
+    [SerializeField] private Vector3 carryRotationOffset = new Vector3(15f, -25f, 0f);
+    [SerializeField] private float carryScaleMultiplier = 1f;
+
+    [Header("Drop")]
+    [SerializeField] private float dropDistance = 0.8f;
+    [SerializeField] private float dropHeight = 0.15f;
+
+    [Header("Memory Hole insertion")]
+    [SerializeField] private float insertionSpeed = 5f;
+    [SerializeField] private Vector3 insertionPositionOffset;
+    [SerializeField] private Vector3 insertionRotationOffset;
+
     private bool isInspecting;
-    private Vector3 startPosition;
-    private Quaternion startRotation;
+    private bool isCarried;
+    private bool isInserting;
     private Vector3 startScale;
+    private Rigidbody physicsBody;
+    private Collider[] evidenceColliders;
+    private EvidenceCarryController carryController;
+    private Transform insertionPoint;
+
+    public bool IsMovingToMemoryHole => isInserting;
 
     private void Awake()
     {
-        startPosition = transform.position;
-        startRotation = transform.rotation;
         startScale = transform.localScale;
+        physicsBody = GetComponent<Rigidbody>();
+        evidenceColliders = GetComponentsInChildren<Collider>(true);
+        carryController = EvidenceCarryController.Instance;
+
+        // Evidence remains in its authored location until the player chooses
+        // to drop it. The mattress reveal explicitly releases the book later.
+        if (physicsBody != null)
+        {
+            if (!physicsBody.isKinematic)
+            {
+                physicsBody.linearVelocity = Vector3.zero;
+                physicsBody.angularVelocity = Vector3.zero;
+                physicsBody.isKinematic = true;
+            }
+        }
 
         SetActiveIfAssigned(focusHighlight, false);
         SetActiveIfAssigned(focusPrompt, false);
@@ -44,37 +81,53 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
 
     private void Update()
     {
-        float t = 1f - Mathf.Exp(-transitionSpeed * Time.deltaTime);
-
-        Vector3 targetPosition = isInspecting && inspectionTarget != null
-            ? inspectionTarget.TransformPoint(inspectionPositionOffset)
-            : startPosition;
-
-        Quaternion targetRotation = isInspecting && inspectionTarget != null
-            ? inspectionTarget.rotation * Quaternion.Euler(inspectionRotationOffset)
-            : startRotation;
-
-        Vector3 targetScale = isInspecting
-            ? startScale * inspectionScaleMultiplier
-            : startScale;
-
-        transform.position = Vector3.Lerp(transform.position, targetPosition, t);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, t);
-        transform.localScale = Vector3.Lerp(transform.localScale, targetScale, t);
-
-        if (isInspecting && Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (isInserting)
         {
-            CloseInspection();
+            MoveToMemoryHole();
+            return;
+        }
+
+        if (isCarried)
+        {
+            MoveToCarryView();
+
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                carryController?.DropCarriedEvidence();
+
+            return;
+        }
+
+        if (!isInspecting)
+            return;
+
+        MoveToInspectionView();
+
+        if (Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            CollectForIncineration();
+        }
+        else if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            DropAtPlayer();
         }
     }
 
     public void Interact()
     {
-        if (isInspecting)
-        {
-            CloseInspection();
+        if (isInspecting || isCarried || isInserting)
             return;
+
+        if (physicsBody != null)
+        {
+            if (!physicsBody.isKinematic)
+            {
+                physicsBody.linearVelocity = Vector3.zero;
+                physicsBody.angularVelocity = Vector3.zero;
+                physicsBody.isKinematic = true;
+            }
         }
 
         isInspecting = true;
@@ -82,30 +135,194 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         SetActiveIfAssigned(focusPrompt, false);
 
         if (reportText != null)
-            reportText.text = reportContent;
+            reportText.text = reportContent + "\n\n" + inspectionChoicePrompt;
 
         SetActiveIfAssigned(reportPanel, true);
     }
 
     public void SetFocused(bool isFocused)
     {
-        if (isInspecting)
+        if (isInspecting || isCarried || isInserting)
             return;
 
         SetActiveIfAssigned(focusHighlight, isFocused);
         SetActiveIfAssigned(focusPrompt, isFocused);
+
+        if (isFocused)
+        {
+            if (reportText != null)
+                reportText.text = reportContent;
+
+            SetActiveIfAssigned(reportPanel, true);
+        }
+        else
+        {
+            SetActiveIfAssigned(reportPanel, false);
+        }
     }
 
-    private void CloseInspection()
+    public void BeginCarry()
     {
         isInspecting = false;
+        isCarried = true;
+        isInserting = false;
+
         SetActiveIfAssigned(reportPanel, false);
+        SetActiveIfAssigned(focusHighlight, false);
         SetActiveIfAssigned(focusPrompt, false);
+
+        if (physicsBody != null)
+            physicsBody.isKinematic = true;
+
+        SetEvidenceColliders(false);
+        MoveToCarryView();
+    }
+
+    public void DropAt(Vector3 worldPosition)
+    {
+        isInspecting = false;
+        isCarried = false;
+        isInserting = false;
+        insertionPoint = null;
+
+        transform.SetParent(null, true);
+        transform.position = worldPosition;
+        transform.localScale = startScale;
+        SetEvidenceColliders(true);
+
+        SetActiveIfAssigned(reportPanel, false);
+        SetActiveIfAssigned(focusHighlight, false);
+        SetActiveIfAssigned(focusPrompt, false);
+
+        if (physicsBody != null)
+        {
+            physicsBody.isKinematic = false;
+            physicsBody.linearVelocity = Vector3.zero;
+            physicsBody.angularVelocity = Vector3.zero;
+        }
+    }
+
+    public void PlaceInMemoryHole(Transform insertionPoint)
+    {
+        isInspecting = false;
+        isCarried = false;
+        isInserting = true;
+        this.insertionPoint = insertionPoint;
+
+        // Keep the visual in front of the player, then move it to the release point.
+        transform.SetParent(null, true);
+        SetEvidenceColliders(true);
+
+        if (physicsBody != null)
+            physicsBody.isKinematic = true;
+
+        SetActiveIfAssigned(reportPanel, false);
+        SetActiveIfAssigned(focusHighlight, false);
+        SetActiveIfAssigned(focusPrompt, false);
+    }
+
+    private void MoveToMemoryHole()
+    {
+        if (insertionPoint == null)
+        {
+            isInserting = false;
+            return;
+        }
+
+        float t = 1f - Mathf.Exp(-insertionSpeed * Time.deltaTime);
+        Vector3 targetPosition = insertionPoint.TransformPoint(insertionPositionOffset);
+        Quaternion targetRotation = insertionPoint.rotation *
+            Quaternion.Euler(insertionRotationOffset);
+
+        transform.position = Vector3.Lerp(transform.position, targetPosition, t);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, t);
+        transform.localScale = Vector3.Lerp(transform.localScale, startScale, t);
+
+        if (Vector3.Distance(transform.position, targetPosition) < 0.005f &&
+            Quaternion.Angle(transform.rotation, targetRotation) < 0.5f)
+        {
+            transform.SetPositionAndRotation(targetPosition, targetRotation);
+            transform.localScale = startScale;
+            transform.SetParent(insertionPoint, true);
+            isInserting = false;
+
+            if (physicsBody != null)
+                physicsBody.isKinematic = true;
+
+            SetEvidenceColliders(false);
+        }
+    }
+
+    private void MoveToInspectionView()
+    {
+        if (inspectionTarget == null)
+            return;
+
+        float t = 1f - Mathf.Exp(-transitionSpeed * Time.deltaTime);
+        Vector3 targetPosition = inspectionTarget.TransformPoint(inspectionPositionOffset);
+        Quaternion targetRotation = inspectionTarget.rotation *
+            Quaternion.Euler(inspectionRotationOffset);
+        Vector3 targetScale = startScale * inspectionScaleMultiplier;
+
+        transform.position = Vector3.Lerp(transform.position, targetPosition, t);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, t);
+        transform.localScale = Vector3.Lerp(transform.localScale, targetScale, t);
+    }
+
+    private void MoveToCarryView()
+    {
+        carryController ??= EvidenceCarryController.Instance;
+        Transform carryAnchor = carryController != null
+            ? carryController.CarryAnchor
+            : null;
+
+        // If the shared hand anchor has not been configured yet, retain the
+        // existing inspection pose rather than leaving the evidence behind.
+        if (carryAnchor == null)
+        {
+            MoveToInspectionView();
+            return;
+        }
+
+        transform.SetPositionAndRotation(
+            carryAnchor.TransformPoint(carryPositionOffset),
+            carryAnchor.rotation * Quaternion.Euler(carryRotationOffset)
+        );
+        transform.localScale = startScale * carryScaleMultiplier;
+    }
+
+    private void CollectForIncineration()
+    {
+        carryController ??= EvidenceCarryController.Instance;
+        carryController?.CollectEvidence(this);
+    }
+
+    private void DropAtPlayer()
+    {
+        Camera playerCamera = Camera.main;
+
+        if (playerCamera == null)
+            return;
+
+        Vector3 dropPosition = playerCamera.transform.position +
+            playerCamera.transform.forward * dropDistance +
+            Vector3.up * dropHeight;
+
+        DropAt(dropPosition);
     }
 
     private static void SetActiveIfAssigned(GameObject target, bool value)
     {
         if (target != null)
             target.SetActive(value);
+    }
+
+    private void SetEvidenceColliders(bool value)
+    {
+        foreach (Collider evidenceCollider in evidenceColliders)
+        {
+            if (evidenceCollider != null)
+                evidenceCollider.enabled = value;
+        }
     }
 }

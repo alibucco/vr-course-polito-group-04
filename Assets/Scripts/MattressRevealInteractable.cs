@@ -2,44 +2,61 @@ using UnityEngine;
 
 public class MattressRevealInteractable: MonoBehaviour, IClickInteractable
 {
+    [Header("Evidence")]
     [SerializeField] private GameObject hiddenBook;
-    [SerializeField] private Vector3 liftOffset = new Vector3(0f, 0.4f, 0f);
-    [SerializeField] private float liftSpeed = 1.5f;
+    
+    [Header("Lift motion")]
+    [SerializeField] private Vector3 liftRotationEuler = new Vector3(0f, 0f, -20f);
+    [SerializeField] private float rotationSpeed = 75f;
+    [SerializeField] private float revealTolerance = 1f;
 
-    private bool revealed;
-    private Vector3 startLocalPosition;
-    private Vector3 targetLocalPosition;
+    private bool bookRevealed;
+    private bool isLifted;
+
+    private Quaternion closedLocalRotation;
+    private Quaternion liftedLocalRotation;
+    private Rigidbody hiddenBookBody;
 
     private void Awake()
     {
-        startLocalPosition = transform.localPosition;
-        targetLocalPosition = startLocalPosition + liftOffset;
+        closedLocalRotation = transform.localRotation;
+        liftedLocalRotation = closedLocalRotation * Quaternion.Euler(liftRotationEuler);
 
         if (hiddenBook != null)
+        {
+            hiddenBookBody = hiddenBook.GetComponent<Rigidbody>();
+
+            if (hiddenBookBody != null)
+                hiddenBookBody.isKinematic = true;
+
             hiddenBook.SetActive(false);
+        }
     }
 
     private void Update()
     {
-        if (!revealed)
-            return;
-        
-        transform.localPosition = Vector3.MoveTowards(
-            transform.localPosition,
-            targetLocalPosition,
-            liftSpeed * Time.deltaTime
+        Quaternion targetRotation = isLifted ? liftedLocalRotation : closedLocalRotation;
+
+        transform.localRotation = Quaternion.RotateTowards(
+            transform.localRotation,
+            targetRotation,
+            rotationSpeed * Time.deltaTime
         );
+
+        if (isLifted && !bookRevealed && Quaternion.Angle(transform.localRotation, liftedLocalRotation) <= revealTolerance)
+        {
+            bookRevealed = true;
+
+            if (hiddenBook != null)
+            {
+                hiddenBook.SetActive(true);
+            }
+        }
     }
 
     public void Interact()
     {
-        if (revealed)
-            return;
-
-        revealed = true;
-
-        if (hiddenBook != null)
-            hiddenBook.SetActive(true);
+        isLifted = !isLifted;
     }
 
     public void SetFocused(bool isFocused)
