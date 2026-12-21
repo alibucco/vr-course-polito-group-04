@@ -2486,7 +2486,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1358110340}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d4f90bdafb1649d0aad36cf47489044, type: 3}
   m_Name: 
@@ -3925,7 +3925,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2074844717}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bcff3106d0e454c2ea80c249bb5bd906, type: 3}
   m_Name: 
@@ -4137,9 +4137,7 @@ MonoBehaviour:
   insertionPoint: {fileID: 1720700473}
   focusHighlight: {fileID: 0}
   readyIndicator: {fileID: 0}
-  incinerationLever: {fileID: 1358110342}
-  hatch: {fileID: 2074844721}
-  destructionDelay: 0.75
+  animator: {fileID: 2124204832}
 --- !u!95 &2124204832
 Animator:
   serializedVersion: 7
