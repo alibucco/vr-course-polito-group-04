@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -10,6 +9,10 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
     [SerializeField] private GameObject readyIndicator;
     [SerializeField] private Animator animator;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource incineratorAudioSource;
+    [SerializeField] private AudioClip incinerationSound;
+
     private EvidenceCarryController carryController => EvidenceCarryController.Instance;
     private InspectableInteractable insertedEvidence;
     private bool isIncinerating;
@@ -20,7 +23,10 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
     private void Awake()
     {
         if (animator == null)
-        animator = GetComponent<Animator>();
+            animator = GetComponent<Animator>();
+
+        if (incineratorAudioSource == null)
+            incineratorAudioSource = GetComponentInChildren<AudioSource>();
 
         SetActiveIfAssigned(focusHighlight, false);
         SetActiveIfAssigned(readyIndicator, false);
@@ -52,7 +58,7 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
 
     public void Interact()
     {
-        Debug.Log( $"[MemoryHole] Cached Controller ID: " + $"{(carryController != null ? carryController.GetEntityId().ToString() : "NULL")}" + $" | Singleton ID: " + $"{(EvidenceCarryController.Instance != null ? EvidenceCarryController.Instance.GetEntityId().ToString(): "NULL")}");
+        Debug.Log($"[MemoryHole] Cached Controller ID: " + $"{(carryController != null ? carryController.GetEntityId().ToString() : "NULL")}" + $" | Singleton ID: " + $"{(EvidenceCarryController.Instance != null ? EvidenceCarryController.Instance.GetEntityId().ToString() : "NULL")}");
         if (!CanInsertEvidence())
             return;
 
@@ -107,10 +113,22 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
         // Wait until the Animator leaves Idle
         yield return new WaitUntil(() => !IsAnimatorIdle());
 
+        // Start the synchronized incineration audio
+        PlayIncinerationSound();
+
         // Wait until the entire sequence is completed
         yield return new WaitUntil(() => IsAnimatorIdle());
 
         CompleteIncineration();
+    }
+
+    public void PlayIncinerationSound()
+    {
+        if (incineratorAudioSource == null || incinerationSound == null)
+            return;
+
+        incineratorAudioSource.clip = incinerationSound;
+        incineratorAudioSource.Play();
     }
 
     // Called by an Animation Event

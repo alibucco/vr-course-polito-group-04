@@ -1,9 +1,14 @@
 using UnityEngine;
 
-public class DrawerInteractable: MonoBehaviour, IClickInteractable
+public class DrawerInteractable : MonoBehaviour, IClickInteractable
 {
     [SerializeField] private Vector3 openOffset = new Vector3(0f, 0f, 0.3f);
     [SerializeField] private float moveSpeed = 1.5f;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource drawerAudioSource;
+    [SerializeField] private AudioClip openingSound;
+    [SerializeField] private AudioClip closingSound;
 
     private bool isOpen;
     private Vector3 closedLocalPosition;
@@ -11,6 +16,11 @@ public class DrawerInteractable: MonoBehaviour, IClickInteractable
     private void Awake()
     {
         closedLocalPosition = transform.localPosition;
+
+        if (drawerAudioSource == null)
+        {
+            drawerAudioSource = GetComponentInChildren<AudioSource>();
+        }
     }
 
     private void Update()
@@ -27,8 +37,19 @@ public class DrawerInteractable: MonoBehaviour, IClickInteractable
     public void Interact()
     {
         isOpen = !isOpen;
+        PlayDrawerSound(isOpen);
+    }
+
+    private void PlayDrawerSound(bool opening)
+    {
+        if (drawerAudioSource == null) return;
+
+        AudioClip clipToPlay = opening ? openingSound : closingSound;
+        if (clipToPlay == null) return;
+
+        drawerAudioSource.clip = clipToPlay;
+        drawerAudioSource.Play();
     }
 
     public void SetFocused(bool isFocused) { }
-    
 }

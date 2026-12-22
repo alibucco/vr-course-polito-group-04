@@ -43,13 +43,24 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     [SerializeField] private float insertionSpeed = 5f;
     [SerializeField] private Vector3 insertionPositionOffset;
     [SerializeField] private Vector3 insertionRotationOffset;
-    
+
     [Header("Visibility")]
     [SerializeField] private bool requiresLineOfSight = false;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource evidenceAudioSource;
+    [Tooltip("Suono quando clicchi l'oggetto per prenderlo e ispezionarlo")]
+    [SerializeField] private AudioClip inspectSound;
+    [Tooltip("(Opzionale) Suono quando premi [E] per confiscarlo")]
+    [SerializeField] private AudioClip carrySound;
+    [Tooltip("Suono riprodotto quando l'oggetto tocca terra dopo essere stato lasciato")]
+    [SerializeField] private AudioClip dropSound;
+    [SerializeField] private float minImpactSpeed = 0.3f;
 
     private bool isInspecting;
     private bool isCarried;
     private bool isInserting;
+    private bool waitingForDropImpact;
     public bool RequiresLineOfSight => requiresLineOfSight;
     private Vector3 startScale;
     private Rigidbody physicsBody;
@@ -64,6 +75,11 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         startScale = transform.localScale;
         physicsBody = GetComponent<Rigidbody>();
         evidenceColliders = GetComponentsInChildren<Collider>(true);
+
+        if (evidenceAudioSource == null)
+        {
+            evidenceAudioSource = GetComponentInChildren<AudioSource>();
+        }
 
         // Evidence remains in its authored location until the player chooses
         // to drop it. The mattress reveal explicitly releases the book later.
@@ -89,7 +105,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             MoveToMemoryHole();
             return;
         }
-    
+
         if (isCarried)
         {
             if (Keyboard.current != null &&
@@ -98,16 +114,16 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
                 if (carryController != null)
                     carryController.DropCarriedEvidence();
             }
-    
+
             return;
         }
-    
+
         if (!isInspecting)
             return;
-    
+
         if (Keyboard.current == null)
             return;
-    
+
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             CollectForIncineration();
@@ -133,10 +149,24 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!waitingForDropImpact || isInspecting || isCarried || isInserting)
+            return;
+
+        if (collision.relativeVelocity.magnitude < minImpactSpeed)
+            return;
+
+        waitingForDropImpact = false;
+        PlayEvidenceSound(dropSound);
+    }
+
     public void Interact()
     {
         if (isInspecting || isCarried || isInserting)
             return;
+
+        waitingForDropImpact = false;
 
         if (physicsBody != null)
         {
@@ -158,6 +188,8 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             reportText.text = reportContent + "\n\n" + inspectionChoicePrompt;
 
         SetActiveIfAssigned(reportPanel, true);
+
+        PlayEvidenceSound(inspectSound);
     }
 
     public void SetFocused(bool isFocused)
@@ -186,6 +218,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         isInspecting = false;
         isCarried = true;
         isInserting = false;
+        waitingForDropImpact = false;
 
         SetActiveIfAssigned(reportPanel, false);
         SetActiveIfAssigned(focusHighlight, false);
@@ -196,6 +229,8 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
 
         SetEvidenceColliders(false);
         MoveToCarryView();
+
+        PlayEvidenceSound(carrySound);
     }
 
     public void DropAt(Vector3 worldPosition)
@@ -219,6 +254,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             physicsBody.isKinematic = false;
             physicsBody.linearVelocity = Vector3.zero;
             physicsBody.angularVelocity = Vector3.zero;
+            waitingForDropImpact = true;
         }
     }
 
@@ -227,6 +263,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         isInspecting = false;
         isCarried = false;
         isInserting = true;
+        waitingForDropImpact = false;
         this.insertionPoint = insertionPoint;
 
         // Keep the visual in front of the player, then move it to the release point.
@@ -273,7 +310,6 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         }
     }
 
-    
     private void MoveToInspectionView()
     {
         if (inspectionTarget == null)
@@ -308,7 +344,6 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         );
     }
 
-
     private void MoveToCarryView()
     {
         Transform carryAnchor = carryController != null
@@ -333,7 +368,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     private void CollectForIncineration()
     {
         if (carryController != null)
-        carryController.CollectEvidence(this);
+            carryController.CollectEvidence(this);
     }
 
     private void DropAtPlayer()
@@ -348,6 +383,15 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             Vector3.up * dropHeight;
 
         DropAt(dropPosition);
+    }
+
+    private void PlayEvidenceSound(AudioClip clip)
+    {
+        if (evidenceAudioSource == null || clip == null)
+            return;
+
+        evidenceAudioSource.clip = clip;
+        evidenceAudioSource.Play();
     }
 
     private static void SetActiveIfAssigned(GameObject target, bool value)
