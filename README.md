@@ -107,8 +107,15 @@ Use the desktop first-person controller. The television uses mouse-wheel/trackpa
 ### Audio on interactions
 | Interaction (object) | Sound | Mixer group |
 | --- | --- | --- |
-| <object from A3> | <what the player hears> | <group name> |
-| <object from A3> | <what the player hears> | <group name> |
+| Drawer opening and closing | Wooden sliding sound | SFX |
+| Map inspection | Paper rustling | SFX |
+| Book inspection | Page rustling | SFX |
+| Polaroid inspection | Distant memory | SFX |
+| Mirror interaction | Scraping and movement sound | SFX |
+| Mattress interaction | Fabric rustling | SFX |
+| Evidence release | Object impact sound | SFX |
+| Memory Hole activation | Mechanical movement and warning alarm | SFX |
+| Door opening and closing | Door movement sound | SFX |
 
 ### Physics behavior
 - **What it is:** Collectible objects fall under gravity and 
@@ -145,11 +152,11 @@ Use the desktop first-person controller. The television uses mouse-wheel/trackpa
   the animation sequence.
 
 ### Soundscape
-- **Audio Mixer asset:** <path>
-- **Groups:** <sound effects, music, environment, others if any>
-- **Ambience:** <what plays for the whole environment>
-- **Object sound effects (beyond interactions):** <objects and sounds>
-- **Snapshots (optional):** <names, and when the transition happens>
+- **Audio Mixer asset:** Assets\Audio\Ambient.mixer
+- **Groups:** SFX, Environment.
+- **Ambience:** A continuous ambient sound plays throughout the environment, reinforcing the oppressive atmosphere of the room.
+- **Object sound effects (beyond interactions):** Television static noise
+- **Snapshots (optional):** None
 
 ### Notes for the reviewer
 Use the desktop first-person controller. The television
