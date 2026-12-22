@@ -43,10 +43,14 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     [SerializeField] private float insertionSpeed = 5f;
     [SerializeField] private Vector3 insertionPositionOffset;
     [SerializeField] private Vector3 insertionRotationOffset;
+    
+    [Header("Visibility")]
+    [SerializeField] private bool requiresLineOfSight = false;
 
     private bool isInspecting;
     private bool isCarried;
     private bool isInserting;
+    public bool RequiresLineOfSight => requiresLineOfSight;
     private Vector3 startScale;
     private Rigidbody physicsBody;
     private Collider[] evidenceColliders;

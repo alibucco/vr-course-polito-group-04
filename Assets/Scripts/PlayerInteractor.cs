@@ -100,12 +100,72 @@ public class PlayerInteractor: MonoBehaviour
     
                 if (component is IInteractable interactable)
                 {
+                    // Check visibility only when required.
+                    if (component is InspectableInteractable evidence &&
+                        evidence.RequiresLineOfSight &&
+                        !IsEvidenceVisible(evidence, hit.collider))
+                    {
+                        continue;
+                    }
+
                     return interactable;
                 }
             }
         }
     
         return null;
+    }
+
+    private bool IsEvidenceVisible(InspectableInteractable evidence, Collider evidenceCollider)
+    {
+        Vector3 origin = playerCamera.transform.position;
+        Vector3 target = evidenceCollider.bounds.center;
+
+        Vector3 direction = target - origin;
+        float distance = direction.magnitude;
+
+        if (distance < 0.001f)
+            return true;
+
+        RaycastHit[] visibilityHits = Physics.RaycastAll(
+            origin,
+            direction.normalized,
+            distance,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        System.Array.Sort(visibilityHits, (a, b) =>
+            a.distance.CompareTo(b.distance));
+
+        foreach (RaycastHit visibilityHit in visibilityHits)
+        {
+            Transform hitTransform =
+                visibilityHit.collider.transform;
+
+            // Ignore the player.
+            if (hitTransform.IsChildOf(transform))
+                continue;
+
+            // Ignore carried evidence.
+            InspectableInteractable carriedEvidence =
+                EvidenceCarryController.Instance?.CarriedEvidence;
+
+            if (carriedEvidence != null &&
+                hitTransform.IsChildOf(carriedEvidence.transform))
+            {
+                continue;
+            }
+
+            // The evidence is directly visible.
+            if (hitTransform.IsChildOf(evidence.transform))
+                return true;
+
+            // Another solid object blocks the view.
+            return false;
+        }
+
+        return true;
     }
 
 

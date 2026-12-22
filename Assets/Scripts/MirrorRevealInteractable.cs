@@ -31,16 +31,28 @@ public class MirrorRevealInteractable: MonoBehaviour, IClickInteractable
             targetLocalPosition,
             moveSpeed * Time.deltaTime
         );
+
+        // Disable interaction once the mirror has finished moving.
+        if (revealed &&
+            transform.localPosition == targetLocalPosition)
+        {
+            enabled = false;
+        }
     }
 
     public void Interact()
     {
         if (revealed) return;
-
+    
         revealed = true;
+    
         targetLocalPosition = startLocalPosition + revealOffset;
-
-        if (hiddenPhoto != null) hiddenPhoto.SetActive(true);
+    
+        if (focusHighlight != null)
+            focusHighlight.SetActive(false);
+    
+        if (hiddenPhoto != null)
+            hiddenPhoto.SetActive(true);
     }
 
     public void SetFocused(bool isFocused)
