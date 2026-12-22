@@ -85,25 +85,25 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             MoveToMemoryHole();
             return;
         }
-
+    
         if (isCarried)
         {
-            MoveToCarryView();
-
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current != null &&
+                Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
                 if (carryController != null)
                     carryController.DropCarriedEvidence();
+            }
+    
             return;
         }
-
+    
         if (!isInspecting)
             return;
-
-        MoveToInspectionView();
-
+    
         if (Keyboard.current == null)
             return;
-
+    
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             CollectForIncineration();
@@ -111,6 +111,21 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         else if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             DropAtPlayer();
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (isInserting)
+            return;
+
+        if (isCarried)
+        {
+            MoveToCarryView();
+        }
+        else if (isInspecting)
+        {
+            MoveToInspectionView();
         }
     }
 
@@ -130,6 +145,8 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         }
 
         isInspecting = true;
+
+        SetEvidenceColliders(false);
         SetActiveIfAssigned(focusHighlight, false);
         SetActiveIfAssigned(focusPrompt, false);
 
@@ -252,21 +269,41 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         }
     }
 
+    
     private void MoveToInspectionView()
     {
         if (inspectionTarget == null)
             return;
 
-        float t = 1f - Mathf.Exp(-transitionSpeed * Time.deltaTime);
-        Vector3 targetPosition = inspectionTarget.TransformPoint(inspectionPositionOffset);
-        Quaternion targetRotation = inspectionTarget.rotation *
-            Quaternion.Euler(inspectionRotationOffset);
-        Vector3 targetScale = startScale * inspectionScaleMultiplier;
+        float t = 1f - Mathf.Exp(
+            -transitionSpeed * Time.deltaTime
+        );
 
-        transform.position = Vector3.Lerp(transform.position, targetPosition, t);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, t);
-        transform.localScale = Vector3.Lerp(transform.localScale, targetScale, t);
+        Vector3 targetPosition =
+            inspectionTarget.TransformPoint(
+                inspectionPositionOffset
+            );
+
+        Quaternion targetRotation =
+            inspectionTarget.rotation *
+            Quaternion.Euler(inspectionRotationOffset);
+
+        Vector3 targetScale =
+            startScale * inspectionScaleMultiplier;
+
+        // Follow the inspection target directly.
+        transform.SetPositionAndRotation(
+            targetPosition,
+            targetRotation
+        );
+
+        transform.localScale = Vector3.Lerp(
+            transform.localScale,
+            targetScale,
+            t
+        );
     }
+
 
     private void MoveToCarryView()
     {
