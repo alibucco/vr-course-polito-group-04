@@ -98,3 +98,71 @@ External Assets
 ### Notes for the reviewer
 
 Use the desktop first-person controller. The television uses mouse-wheel/trackpad scrolling; evidence, the door, and reveal objects use the left mouse button. Hold `C` to crouch below the central table. `Esc` closes an active evidence inspection. The interaction sequence deliberately progresses from environmental discoveries (mirror, mattress) to inspectable pieces of evidence (Polaroid, map, book).
+
+## Assignment 4: Responsive Feedback
+
+**Scene to open:** `Assets/Scenes/A4-Feedback.unity`
+**Built on:** A3 scene, <what changed or was added>
+
+### Audio on interactions
+| Interaction (object) | Sound | Mixer group |
+| --- | --- | --- |
+| <object from A3> | <what the player hears> | <group name> |
+| <object from A3> | <what the player hears> | <group name> |
+
+### Physics behavior
+- **What it is:** Collectible objects fall under gravity and 
+  collide with the surrounding environment when released by 
+  the player.
+- **Where it lives:** The book, the Polaroid photograph, 
+  and the map.
+- **Linked to an interaction?** Yes, the evidence collection 
+  and release interaction.
+- **How to see it:** Enter Play mode, collect one of the 
+  three objects, and press Esc to release it. Observe the 
+  object falling and colliding with the floor.
+
+### Sequenced animation (at least two chained steps)
+- **What it is:** The operating cycle of the Memory Hole,
+  a mechanism used to destroy collected evidence.
+- **Steps, in order:**
+  1. The lever moves down and the hatch closes simultaneously.
+  2. The red warning light flashes for a few seconds,
+     indicating that the destruction process is underway.
+  3. The hatch opens and the lever returns to its initial
+     position simultaneously.
+  4. The mechanism returns to its idle state, ready for
+     another activation.
+- **Built with:** An Animator state machine using Animation
+  Clips and supporting C# scripts.
+- **Linked to an interaction?** Yes, the evidence disposal
+  interaction at the Memory Hole.
+- **How to see it:** Enter Play mode and collect one of the
+  three collectible objects (the book, the Polaroid photograph,
+  or the map) by clicking on it. Press E to exit the inspection
+  view and carry the object in the player's left hand.
+  Approach the Memory Hole and interact with it to trigger
+  the animation sequence.
+
+### Soundscape
+- **Audio Mixer asset:** <path>
+- **Groups:** <sound effects, music, environment, others if any>
+- **Ambience:** <what plays for the whole environment>
+- **Object sound effects (beyond interactions):** <objects and sounds>
+- **Snapshots (optional):** <names, and when the transition happens>
+
+### Notes for the reviewer
+Use the desktop first-person controller. The television
+knobs are operated using mouse-wheel or trackpad scrolling,
+while other interactive objects are activated using the
+left mouse button.
+
+Interact with the mattress and the mirror to reveal the
+hidden book and Polaroid photograph, respectively.
+Hold `C` to crouch under the central table and discover
+the map.
+
+Press `E` to exit the evidence inspection view and carry
+the object in the player's left hand, or press `Esc` to
+release the carried object. Collected evidence can be
+disposed of by interacting with the Memory Hole.
