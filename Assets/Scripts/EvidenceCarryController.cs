@@ -18,20 +18,40 @@ public class EvidenceCarryController : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
+        Debug.Log($"[CarryController] Initialized: {gameObject.name}" + $" | ID: {GetEntityId()}");
     }
 
     public bool CollectEvidence(InspectableInteractable evidence)
     {
-        if (evidence == null || HasCarriedEvidence)
+        Debug.Log($"[Carry] Trying to collect: {evidence?.name}");
+    
+        if (evidence == null)
+        {
+            Debug.LogWarning("[Carry] Evidence is null");
             return false;
-
+        }
+    
+        if (HasCarriedEvidence)
+        {
+            Debug.LogWarning(
+                $"[Carry] Already carrying: {CarriedEvidence.name}"
+            );
+            return false;
+        }
+    
         CarriedEvidence = evidence;
         evidence.BeginCarry();
+    
+        Debug.Log($"[Carry] Collected: {evidence.name}" + $" | Controller ID: {GetEntityId()}");
+        
         return true;
     }
 
+
     public void DropCarriedEvidence()
     {
+        Debug.LogWarning("[Carry] DropCarriedEvidence called");
         if (!HasCarriedEvidence)
             return;
 
@@ -50,6 +70,7 @@ public class EvidenceCarryController : MonoBehaviour
     public bool TryInsertEvidence(Transform insertionPoint,
         out InspectableInteractable insertedEvidence)
     {
+        Debug.Log("[Carry] TryInsertEvidence called");
         insertedEvidence = CarriedEvidence;
 
         if (insertedEvidence == null || insertionPoint == null)

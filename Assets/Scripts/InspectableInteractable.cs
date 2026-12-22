@@ -50,7 +50,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     private Vector3 startScale;
     private Rigidbody physicsBody;
     private Collider[] evidenceColliders;
-    private EvidenceCarryController carryController;
+    private EvidenceCarryController carryController => EvidenceCarryController.Instance;
     private Transform insertionPoint;
 
     public bool IsMovingToMemoryHole => isInserting;
@@ -60,7 +60,6 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
         startScale = transform.localScale;
         physicsBody = GetComponent<Rigidbody>();
         evidenceColliders = GetComponentsInChildren<Collider>(true);
-        carryController = EvidenceCarryController.Instance;
 
         // Evidence remains in its authored location until the player chooses
         // to drop it. The mattress reveal explicitly releases the book later.
@@ -92,8 +91,8 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             MoveToCarryView();
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-                carryController?.DropCarriedEvidence();
-
+                if (carryController != null)
+                    carryController.DropCarriedEvidence();
             return;
         }
 
@@ -271,7 +270,6 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
 
     private void MoveToCarryView()
     {
-        carryController ??= EvidenceCarryController.Instance;
         Transform carryAnchor = carryController != null
             ? carryController.CarryAnchor
             : null;
@@ -293,8 +291,8 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
 
     private void CollectForIncineration()
     {
-        carryController ??= EvidenceCarryController.Instance;
-        carryController?.CollectEvidence(this);
+        if (carryController != null)
+        carryController.CollectEvidence(this);
     }
 
     private void DropAtPlayer()

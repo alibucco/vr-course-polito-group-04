@@ -1197,13 +1197,13 @@ MonoBehaviour:
   inspectionPositionOffset: {x: 0, y: 0, z: 0}
   inspectionRotationOffset: {x: 90, y: 0, z: 0}
   carryPositionOffset: {x: 0, y: 0, z: 0}
-  carryRotationOffset: {x: -15, y: -25, z: 0}
+  carryRotationOffset: {x: 0, y: 0, z: 0}
   carryScaleMultiplier: 1
   dropDistance: 0.8
   dropHeight: 0.15
   insertionSpeed: 6
   insertionPositionOffset: {x: 0, y: 0, z: 0}
-  insertionRotationOffset: {x: -15, y: -25, z: 0}
+  insertionRotationOffset: {x: 90, y: 90, z: 0}
 --- !u!54 &865991664
 Rigidbody:
   m_ObjectHideFlags: 0

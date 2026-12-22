@@ -10,7 +10,7 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
     [SerializeField] private GameObject readyIndicator;
     [SerializeField] private Animator animator;
 
-    private EvidenceCarryController carryController;
+    private EvidenceCarryController carryController => EvidenceCarryController.Instance;
     private InspectableInteractable insertedEvidence;
     private bool isIncinerating;
 
@@ -19,10 +19,8 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
 
     private void Awake()
     {
-        carryController = EvidenceCarryController.Instance;
-
         if (animator == null)
-            animator = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
 
         SetActiveIfAssigned(focusHighlight, false);
         SetActiveIfAssigned(readyIndicator, false);
@@ -30,8 +28,6 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
 
     private void Update()
     {
-        carryController ??= EvidenceCarryController.Instance;
-
         SetActiveIfAssigned(readyIndicator, CanInsertEvidence());
     }
 
@@ -56,6 +52,7 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
 
     public void Interact()
     {
+        Debug.Log( $"[MemoryHole] Cached Controller ID: " + $"{(carryController != null ? carryController.GetEntityId().ToString() : "NULL")}" + $" | Singleton ID: " + $"{(EvidenceCarryController.Instance != null ? EvidenceCarryController.Instance.GetEntityId().ToString(): "NULL")}");
         if (!CanInsertEvidence())
             return;
 
@@ -92,17 +89,8 @@ public class MemoryHoleInteractable : MonoBehaviour, IClickInteractable
 
     private IEnumerator IncinerationSequence()
     {
-        // Wait until the evidence approaches the insertion point
-        while (insertedEvidence != null &&
-               insertedEvidence.IsMovingToMemoryHole)
+        while (insertedEvidence != null && insertedEvidence.IsMovingToMemoryHole)
         {
-            if (Vector3.Distance(
-                    insertedEvidence.transform.position,
-                    insertionPoint.position) < 0.15f)
-            {
-                break;
-            }
-
             yield return null;
         }
 
