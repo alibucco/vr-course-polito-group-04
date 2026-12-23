@@ -658,9 +658,9 @@ MonoBehaviour:
   fine: {fileID: 1709990208}
   passaggi:
   - punto: {fileID: 828487396}
-    posizione: 0.08
+    posizione: 0.04
   - punto: {fileID: 1433264875}
-    posizione: 0.2
+    posizione: 0.08
   segmenti: 50
   lunghezza: 5
   lassita: 1.15
