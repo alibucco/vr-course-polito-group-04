@@ -11,14 +11,14 @@ public class NpcSiede : MonoBehaviour
     public Transform puntoSeduta;             // Seat_Point
 
     [Header("Movimento")]
-    public float velocitaCammino = 0.9f;      // la camminata "Injured" e' lenta
+    public float velocitaCammino = 0.9f;
     public float distanzaArrivo = 0.15f;
-    public float tempoRotazione = 0.6f;       // gira verso la sedia prima di sedersi
+    public float tempoRotazione = 0.6f;
 
     [Header("Sedersi")]
-    public float durataSedersi = 2.2f;        // circa la durata di Stand_to_Sit_Idle
-    public Vector3 offsetSeduta = Vector3.zero; // aggiusta l'NPC seduto (spazio locale di Seat_Point)
-    public float rotazioneExtraY = 0f;        // metti 180 se l'NPC si siede girato al contrario
+    public float durataSedersi = 2.2f;
+    public Vector3 offsetSeduta = Vector3.zero;
+    public float rotazioneExtraY = 0f;
 
     [Header("Avvio")]
     public bool partiSubito = false;
@@ -52,22 +52,25 @@ public class NpcSiede : MonoBehaviour
         if (partiSubito) Invoke(nameof(VaiASederti), ritardoPartenza);
     }
 
-    // Richiamabile da un UnityEvent (per esempio On Collegata della presa)
     public void VaiASederti()
     {
+        Debug.Log("VaiASederti chiamato. seduto=" + seduto + " inCammino=" + inCammino + " suNavMesh=" + agente.isOnNavMesh);
         if (seduto || inCammino) return;
-        if (!agente.isOnNavMesh) return;
+        if (!agente.isOnNavMesh) { Debug.LogWarning(name + " non e' sul NavMesh"); return; }
+        if (puntoAvvicinamento == null || puntoSeduta == null) { Debug.LogWarning("Punti non assegnati"); return; }
+
         agente.isStopped = false;
-        agente.SetDestination(puntoAvvicinamento.position);
+        bool ok = agente.SetDestination(puntoAvvicinamento.position);
+        Debug.Log("SetDestination ok=" + ok + " pathStatus=" + agente.pathStatus);
         inCammino = true;
     }
 
     void Update()
     {
-        if (!seduto && agente.enabled)
+        if (!seduto && agente.enabled && agente.isOnNavMesh)
             anim.SetFloat(HashVelocita, agente.velocity.magnitude, 0.1f, Time.deltaTime);
 
-        if (inCammino && !agente.pathPending &&
+        if (inCammino && agente.isOnNavMesh && !agente.pathPending &&
             agente.remainingDistance <= agente.stoppingDistance + 0.05f)
         {
             inCammino = false;
@@ -81,7 +84,6 @@ public class NpcSiede : MonoBehaviour
         agente.updateRotation = false;
         anim.SetFloat(HashVelocita, 0f);
 
-        // 1. si gira come la sedia mentre e' ancora in piedi (Breathing_Idle)
         Quaternion rotFinale = puntoSeduta.rotation * Quaternion.Euler(0f, rotazioneExtraY, 0f);
         Quaternion r0 = transform.rotation;
         float t = 0f;
@@ -92,11 +94,9 @@ public class NpcSiede : MonoBehaviour
             yield return null;
         }
 
-        // 2. parte Stand_to_Sit_Idle, poi l'Animator passa da solo a Sitting_Idle
         agente.enabled = false;
         anim.SetTrigger(HashSiediti);
 
-        // 3. porta il personaggio sulla seduta mentre fa l'animazione
         Vector3 p0 = transform.position;
         Vector3 target = puntoSeduta.TransformPoint(offsetSeduta);
         t = 0f;

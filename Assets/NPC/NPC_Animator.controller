@@ -95,7 +95,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 4
-    m_ConditionEvent: "Velocit\xE0"
+    m_ConditionEvent: Velocita
     m_EventTreshold: 0.1
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -5702561038293515131}
@@ -120,7 +120,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 3
-    m_ConditionEvent: "Velocit\xE0"
+    m_ConditionEvent: Velocita
     m_EventTreshold: 0.1
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2110712272893487221}
@@ -170,7 +170,7 @@ AnimatorController:
   m_Name: NPC_Animator
   serializedVersion: 6
   m_AnimatorParameters:
-  - m_Name: "Velocit\xE0"
+  - m_Name: Velocita
     m_Type: 1
     m_DefaultFloat: 0
     m_DefaultInt: 0
