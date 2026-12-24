@@ -1,200 +1,248 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
-
-[Serializable]
-public class PuntoPassaggio
-{
-    public Transform punto;
-    [Range(0.02f, 0.9f)] public float posizione = 0.1f; // serve solo per l'ordine e per l'indice del punto
-}
 
 [RequireComponent(typeof(LineRenderer))]
 public class CavoCorda : MonoBehaviour
 {
-    [Header("Estremi")]
+    [System.Serializable]
+    public class PuntoPassaggio
+    {
+        public Transform punto;
+        [Tooltip("Non più usato: il passacavo ora è un anello scorrevole")]
+        public float posizione;
+    }
+
     public Transform inizio;
     public Transform fine;
-
-    [Header("Punti di passaggio, in ordine dal casco alla spina")]
     public PuntoPassaggio[] passaggi;
 
     [Header("Corda")]
-    public int segmenti = 30;
-    public float lunghezza = 5f;                 // lunghezza massima
-    [Range(1f, 2f)] public float lassita = 1.2f; // 1 = teso, 1.2 = 20% di gioco
+    public int segmenti = 50;
+    public float lunghezza = 5f;
     public float gravita = 9.81f;
-    public int iterazioni = 16;
+    public int iterazioni = 24;
     [Range(0.9f, 1f)] public float smorzamento = 0.985f;
-    public float quotaPavimento = 0.015f;
-    [Range(0f, 1f)] public float attrito = 0.3f;
-    [Range(0.5f, 1f)] public float curvaturaMin = 0.7f;
+    [Range(0f, 1f)] public float curvaturaMin = 0.85f;
 
     [Header("Collisioni")]
+    public float quotaPavimento = 0.015f;
+    [Range(0f, 1f)] public float attrito = 0.3f;
     public LayerMask collisioni;
-    public float raggio = 0.015f;
+    public float raggio = 0.02f;
+
+    [Header("Grafica")]
+    [Range(1, 6)] public int suddivisioni = 3;
 
     LineRenderer lr;
-    Vector3[] pos, prec;
-    float[] rest;
-    int[] pinI;
-    Transform[] pinT;
-    Vector3[] pinP;
+    Vector3[] pos, prev, liscia;
+    int[] anello;
+    float rest;
     SphereCollider sonda;
-    readonly Collider[] buf = new Collider[8];
+    readonly Collider[] buf = new Collider[16];
 
     void Awake()
     {
         lr = GetComponent<LineRenderer>();
         lr.useWorldSpace = true;
-        lr.positionCount = segmenti;
-        pos = new Vector3[segmenti];
-        prec = new Vector3[segmenti];
-        rest = new float[segmenti - 1];
+        segmenti = Mathf.Max(segmenti, 6);
+        lr.positionCount = (segmenti - 1) * suddivisioni + 1;
+        liscia = new Vector3[lr.positionCount];
 
-        var li = new List<int> { 0 };
-        var lt = new List<Transform> { inizio };
-        if (passaggi != null)
-        {
-            var tmp = new List<KeyValuePair<int, Transform>>();
-            foreach (var p in passaggi)
-                if (p.punto != null)
-                    tmp.Add(new KeyValuePair<int, Transform>(
-                        Mathf.Clamp(Mathf.RoundToInt(p.posizione * (segmenti - 1)), 1, segmenti - 2), p.punto));
-            tmp.Sort((a, b) => a.Key.CompareTo(b.Key));
-            foreach (var kv in tmp)
-                if (kv.Key > li[li.Count - 1]) { li.Add(kv.Key); lt.Add(kv.Value); }
-        }
-        li.Add(segmenti - 1);
-        lt.Add(fine);
-        pinI = li.ToArray();
-        pinT = lt.ToArray();
-        pinP = new Vector3[pinI.Length];
-
-        var g = new GameObject("SondaCavo");
-        g.transform.SetParent(transform, false);
-        sonda = g.AddComponent<SphereCollider>();
-        sonda.radius = raggio;
+        var go = new GameObject("SondaCavo");
+        go.transform.SetParent(transform, false);
+        go.layer = 2;
+        sonda = go.AddComponent<SphereCollider>();
         sonda.isTrigger = true;
+        sonda.radius = raggio;
 
-        AggiornaLunghezze();
-        for (int s = 0; s < pinI.Length - 1; s++)
+        pos = new Vector3[segmenti];
+        prev = new Vector3[segmenti];
+        anello = new int[passaggi != null ? passaggi.Length : 0];
+        Inizializza();
+    }
+
+        void Inizializza()
+    {
+        rest = lunghezza / (segmenti - 1);
+
+        var guide = new System.Collections.Generic.List<Vector3> { inizio.position };
+        if (passaggi != null)
+            foreach (var p in passaggi) if (p.punto != null) guide.Add(p.punto.position);
+        int ultimoAnello = guide.Count - 1;   // indice dell'ultimo passacavo (o dell'inizio se non ce ne sono)
+        guide.Add(fine.position);
+
+        // lunghezza del percorso casco -> ultimo passacavo
+        float finoAnelli = 0f;
+        for (int g = 0; g < ultimoAnello; g++)
+            finoAnelli += Vector3.Distance(guide[g], guide[g + 1]);
+
+        // particelle a passo "rest" lungo il percorso teso fino all'ultimo passacavo
+        int m = Mathf.Clamp(Mathf.FloorToInt(finoAnelli / rest), 0, segmenti - 2);
+        for (int i = 0; i <= m; i++)
+            pos[i] = prev[i] = PuntoSu(guide, i * rest, ultimoAnello);
+
+        // il cavo in eccesso sta dopo l'ultimo passacavo, verso la spina
+        Vector3 da = pos[m];
+        for (int i = m + 1; i < segmenti; i++)
         {
-            int a = pinI[s], b = pinI[s + 1];
-            for (int i = a; i <= b; i++)
-            {
-                float t = (b == a) ? 0 : (i - a) / (float)(b - a);
-                pos[i] = prec[i] = Vector3.Lerp(pinP[s], pinP[s + 1], t);
-            }
+            float t = (i - m) / (float)(segmenti - 1 - m);
+            pos[i] = prev[i] = Vector3.Lerp(da, fine.position, t);
         }
     }
 
-    bool Fisso(int i)
+    static Vector3 PuntoSu(System.Collections.Generic.List<Vector3> guide, float d, int ultimo)
     {
-        for (int k = 0; k < pinI.Length; k++) if (pinI[k] == i) return true;
-        return false;
-    }
-
-    void AggiornaLunghezze()
-    {
-        for (int k = 0; k < pinI.Length; k++) pinP[k] = pinT[k].position;
-
-        float tot = 0f;
-        for (int s = 0; s < pinI.Length - 1; s++)
-            tot += Vector3.Distance(pinP[s], pinP[s + 1]) * lassita;
-        float scala = tot > lunghezza ? lunghezza / tot : 1f;
-
-        for (int s = 0; s < pinI.Length - 1; s++)
+        float acc = 0f;
+        for (int g = 0; g < ultimo; g++)
         {
-            int a = pinI[s], b = pinI[s + 1];
-            float L = Vector3.Distance(pinP[s], pinP[s + 1]) * lassita * scala;
-            float seg = Mathf.Max(L / (b - a), 0.002f);
-            for (int i = a; i < b; i++) rest[i] = seg;
+            float l = Vector3.Distance(guide[g], guide[g + 1]);
+            if (d <= acc + l || g == ultimo - 1)
+                return Vector3.Lerp(guide[g], guide[g + 1], l > 0f ? Mathf.Clamp01((d - acc) / l) : 0f);
+            acc += l;
         }
-    }
-
-    void Fissa()
-    {
-        for (int k = 0; k < pinI.Length; k++) pos[pinI[k]] = pinP[k];
+        return guide[0];
     }
 
     void LateUpdate()
     {
+        if (inizio == null || fine == null) return;
         float dt = Mathf.Min(Time.deltaTime, 0.02f);
         int n = segmenti;
-        AggiornaLunghezze();
+
+        pos[0] = prev[0] = inizio.position;
+        pos[n - 1] = prev[n - 1] = fine.position;
 
         for (int i = 1; i < n - 1; i++)
         {
-            if (Fisso(i)) continue;
-            Vector3 vel = (pos[i] - prec[i]) * smorzamento;
-            prec[i] = pos[i];
-            pos[i] += vel + Vector3.down * gravita * dt * dt;
+            Vector3 v = (pos[i] - prev[i]) * smorzamento;
+            prev[i] = pos[i];
+            pos[i] += v + Vector3.down * gravita * dt * dt;
         }
 
-        for (int k = 0; k < iterazioni; k++)
+        for (int it = 0; it < iterazioni; it++)
         {
-            Fissa();
-            for (int i = 0; i < n - 1; i++)
-            {
-                bool fa = Fisso(i), fb = Fisso(i + 1);
-                if (fa && fb) continue;
-                Vector3 d = pos[i + 1] - pos[i];
-                float dist = d.magnitude;
-                if (dist <= rest[i] || dist < 1e-5f) continue;
-                Vector3 corr = d * ((dist - rest[i]) / dist);
-                if (fa) pos[i + 1] -= corr;
-                else if (fb) pos[i] += corr;
-                else { pos[i] += corr * 0.5f; pos[i + 1] -= corr * 0.5f; }
-            }
-
-            for (int i = 0; i < n - 2; i++)
-            {
-                bool fa = Fisso(i), fb = Fisso(i + 2);
-                if (fa && fb) continue;
-                float dMin = (rest[i] + rest[i + 1]) * curvaturaMin;
-                Vector3 d = pos[i + 2] - pos[i];
-                float dist = d.magnitude;
-                if (dist >= dMin || dist < 1e-5f) continue;
-                Vector3 push = d * ((dMin - dist) / dist);
-                if (fa) pos[i + 2] += push;
-                else if (fb) pos[i] -= push;
-                else { pos[i] -= push * 0.5f; pos[i + 2] += push * 0.5f; }
-            }
+            Lunghezze();
+            Curvatura();
+            Anelli();
             Collisioni();
         }
-        Fissa();
-        lr.SetPositions(pos);
+
+        // gli anelli non devono accumulare velocità
+        for (int j = 0; j < anello.Length; j++)
+            if (anello[j] > 0) prev[anello[j]] = pos[anello[j]];
+
+        Disegna();
+    }
+
+    void Lunghezze()
+    {
+        int n = segmenti;
+        for (int i = 0; i < n - 1; i++)
+        {
+            Vector3 d = pos[i + 1] - pos[i];
+            float m = d.magnitude;
+            if (m <= rest || m < 1e-6f) continue;
+            Vector3 c = d * ((m - rest) / m);
+            float w0 = i == 0 ? 0f : 1f, w1 = i + 1 == n - 1 ? 0f : 1f;
+            float s = w0 + w1;
+            if (s == 0f) continue;
+            pos[i] += c * (w0 / s);
+            pos[i + 1] -= c * (w1 / s);
+        }
+    }
+
+    void Curvatura()
+    {
+        int n = segmenti;
+        float dMin = 2f * rest * curvaturaMin;
+        for (int i = 0; i < n - 2; i++)
+        {
+            Vector3 d = pos[i + 2] - pos[i];
+            float m = d.magnitude;
+            if (m >= dMin || m == 0f) continue;
+            Vector3 c = d * ((dMin - m) / m * 0.5f);
+            if (i > 0) pos[i] -= c;
+            if (i + 2 < n - 1) pos[i + 2] += c;
+        }
+    }
+
+        void Anelli()
+    {
+        if (passaggi == null) return;
+        int n = segmenti, minSeg = 1;
+        for (int j = 0; j < passaggi.Length; j++)
+        {
+            var pt = passaggi[j].punto;
+            if (pt == null) continue;
+            int maxSeg = n - 3 - 2 * (passaggi.Length - 1 - j);
+            if (maxSeg < minSeg) maxSeg = minSeg;
+
+            Vector3 q = pt.position;
+            int best = minSeg;
+            float bt = 0f, bd = float.MaxValue;
+            for (int i = minSeg; i <= maxSeg; i++)
+            {
+                Vector3 a = pos[i], ab = pos[i + 1] - a;
+                float l2 = ab.sqrMagnitude;
+                float t = l2 > 1e-8f ? Mathf.Clamp01(Vector3.Dot(q - a, ab) / l2) : 0f;
+                float d = (a + ab * t - q).sqrMagnitude;
+                if (d < bd) { bd = d; best = i; bt = t; }
+            }
+
+            Vector3 delta = q - (pos[best] + (pos[best + 1] - pos[best]) * bt);
+            float w0 = 1f - bt, w1 = bt;
+            float den = w0 * w0 + w1 * w1;
+            pos[best] += delta * (w0 / den);
+            pos[best + 1] += delta * (w1 / den);
+            minSeg = best + 2;
+        }
     }
 
     void Collisioni()
     {
-        for (int i = 1; i < segmenti - 1; i++)
+        int n = segmenti;
+        for (int i = 1; i < n - 1; i++)
         {
-            if (Fisso(i)) continue;
             if (pos[i].y < quotaPavimento)
             {
                 pos[i].y = quotaPavimento;
-                prec[i].x = Mathf.Lerp(prec[i].x, pos[i].x, attrito);
-                prec[i].z = Mathf.Lerp(prec[i].z, pos[i].z, attrito);
-                prec[i].y = pos[i].y;
+                pos[i].x = Mathf.Lerp(pos[i].x, prev[i].x, attrito);
+                pos[i].z = Mathf.Lerp(pos[i].z, prev[i].z, attrito);
             }
+            if (collisioni.value == 0) continue;
             int c = Physics.OverlapSphereNonAlloc(pos[i], raggio, buf, collisioni, QueryTriggerInteraction.Ignore);
-            for (int j = 0; j < c; j++)
+            for (int k = 0; k < c; k++)
             {
                 if (Physics.ComputePenetration(sonda, pos[i], Quaternion.identity,
-                    buf[j], buf[j].transform.position, buf[j].transform.rotation,
+                    buf[k], buf[k].transform.position, buf[k].transform.rotation,
                     out Vector3 dir, out float dist))
-                    pos[i] += dir * (dist + 0.001f);
+                    pos[i] += dir * dist;
             }
         }
     }
 
-    void OnDrawGizmos()
+    void Disegna()
+    {
+        int n = segmenti, idx = 0;
+        for (int i = 0; i < n - 1; i++)
+        {
+            Vector3 p0 = pos[Mathf.Max(i - 1, 0)], p1 = pos[i], p2 = pos[i + 1], p3 = pos[Mathf.Min(i + 2, n - 1)];
+            for (int s = 0; s < suddivisioni; s++)
+                liscia[idx++] = CatmullRom(p0, p1, p2, p3, s / (float)suddivisioni);
+        }
+        liscia[idx] = pos[n - 1];
+        lr.SetPositions(liscia);
+    }
+
+    static Vector3 CatmullRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+    {
+        float t2 = t * t, t3 = t2 * t;
+        return 0.5f * ((2f * p1) + (-p0 + p2) * t + (2f * p0 - 5f * p1 + 4f * p2 - p3) * t2 + (-p0 + 3f * p1 - 3f * p2 + p3) * t3);
+    }
+
+    void OnDrawGizmosSelected()
     {
         if (passaggi == null) return;
         Gizmos.color = Color.yellow;
-        foreach (var p in passaggi)
-            if (p.punto != null) Gizmos.DrawWireSphere(p.punto.position, 0.05f);
+        foreach (var p in passaggi) if (p.punto != null) Gizmos.DrawWireSphere(p.punto.position, 0.04f);
     }
 }

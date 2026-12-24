@@ -335,7 +335,7 @@ Transform:
   m_GameObject: {fileID: 276749262}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.38, y: 0.63, z: 1.649}
+  m_LocalPosition: {x: -0.387, y: 0.604, z: 1.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -522,7 +522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f210e5b17e024cffaece417c024871c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriggerInizioNpc
-  npc: {fileID: 0}
+  npc: {fileID: 1141757966}
   ritardo: 1.5
   allUscita: 0
   soloUnaVolta: 1
@@ -554,7 +554,7 @@ Transform:
   m_GameObject: {fileID: 828487395}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2821, y: 0.956, z: 1.656}
+  m_LocalPosition: {x: 0.305, y: 0.962, z: 1.656}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -747,17 +747,17 @@ MonoBehaviour:
     posizione: 0.08
   segmenti: 50
   lunghezza: 5
-  lassita: 1.15
   gravita: 9.81
   iterazioni: 24
-  smorzamento: 0.98
+  smorzamento: 0.97
+  curvaturaMin: 0.6
   quotaPavimento: 0.015
   attrito: 0.5
-  curvaturaMin: 0.85
   collisioni:
     serializedVersion: 2
     m_Bits: 8
-  raggio: 0.015
+  raggio: 0.03
+  suddivisioni: 3
 --- !u!1 &961739749
 GameObject:
   m_ObjectHideFlags: 0
@@ -1019,6 +1019,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.1138123
       objectReference: {fileID: 0}
@@ -1080,6 +1092,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1141757966}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1141757967}
   m_SourcePrefab: {fileID: 100100000, guid: 77f2fa609d54247be9668e60ef5a7351, type: 3}
 --- !u!1 &1141757962 stripped
 GameObject:
@@ -1126,13 +1141,35 @@ MonoBehaviour:
   distanzaArrivo: 0.15
   tempoRotazione: 0.6
   durataSedersi: 2.2
-  offsetSeduta: {x: 0, y: 0, z: 0}
+  offsetAltezza: -0.48
+  bacinoAvanti: 0
+  inclinazioneIndietro: 16
   rotazioneExtraY: 0
+  cascoA: {fileID: 499504994}
+  cascoB: {fileID: 499504993}
+  altezzaBacinoSopraSeduta: 0.1
   partiSubito: 0
   ritardoPartenza: 1
   onSeduto:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1141757967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1141757962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40b01d6056610402cb6922fd0ea5b0ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollidersCavoNpc
+  nomeLayer: CavoCollide
+  raggioBusto: 0.12
+  raggioBraccio: 0.045
+  raggioGamba: 0.07
+  raggioTesta: 0.11
 --- !u!1 &1156720641 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5835439234266898102, guid: 71349daa5fad5475591b0232c7fa6ba6, type: 3}
@@ -1371,17 +1408,17 @@ MonoBehaviour:
     posizione: 0.2
   segmenti: 50
   lunghezza: 5
-  lassita: 1.15
   gravita: 9.81
   iterazioni: 24
   smorzamento: 0.98
+  curvaturaMin: 0.85
   quotaPavimento: 0.015
   attrito: 0.5
-  curvaturaMin: 0.85
   collisioni:
     serializedVersion: 2
     m_Bits: 8
   raggio: 0.015
+  suddivisioni: 3
 --- !u!1 &1433264874
 GameObject:
   m_ObjectHideFlags: 0
@@ -1407,7 +1444,7 @@ Transform:
   m_GameObject: {fileID: 1433264874}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.3453, y: 0.637, z: 1.7189}
+  m_LocalPosition: {x: 0.373, y: 0.57, z: 1.656}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2184,7 +2221,7 @@ Transform:
   m_GameObject: {fileID: 2059976056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.2482, y: 0.979, z: 1.69}
+  m_LocalPosition: {x: -0.285, y: 0.962, z: 1.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
