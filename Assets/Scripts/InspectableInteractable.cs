@@ -2,9 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// Shared evidence interaction: focus report, inspection, drop and collection.
-/// </summary>
 public class InspectableInteractable : MonoBehaviour, IClickInteractable
 {
     [Header("References")]
@@ -350,8 +347,6 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             ? carryController.CarryAnchor
             : null;
 
-        // If the shared hand anchor has not been configured yet, retain the
-        // existing inspection pose rather than leaving the evidence behind.
         if (carryAnchor == null)
         {
             MoveToInspectionView();
