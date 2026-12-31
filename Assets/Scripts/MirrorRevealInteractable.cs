@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MirrorRevealInteractable: MonoBehaviour, IClickInteractable
+public class MirrorRevealInteractable : MonoBehaviour, IClickInteractable
 {
     [Header("References")]
     [SerializeField] private GameObject focusHighlight;
@@ -10,6 +10,10 @@ public class MirrorRevealInteractable: MonoBehaviour, IClickInteractable
     [SerializeField] private Vector3 revealOffset = new Vector3(0.35f, 0f, 0f);
     [SerializeField] private float moveSpeed = 1.5f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource mirrorAudioSource;
+    [SerializeField] private AudioClip revealSound;
+
     private Vector3 startLocalPosition;
     private Vector3 targetLocalPosition;
     private bool revealed;
@@ -18,6 +22,9 @@ public class MirrorRevealInteractable: MonoBehaviour, IClickInteractable
     {
         startLocalPosition = transform.localPosition;
         targetLocalPosition = startLocalPosition;
+
+        if (mirrorAudioSource == null)
+            mirrorAudioSource = GetComponentInChildren<AudioSource>();
 
         if (focusHighlight != null) focusHighlight.SetActive(false);
 
@@ -31,6 +38,13 @@ public class MirrorRevealInteractable: MonoBehaviour, IClickInteractable
             targetLocalPosition,
             moveSpeed * Time.deltaTime
         );
+
+        // Disable interaction once the mirror has finished moving.
+        if (revealed &&
+            transform.localPosition == targetLocalPosition)
+        {
+            enabled = false;
+        }
     }
 
     public void Interact()
@@ -38,9 +52,25 @@ public class MirrorRevealInteractable: MonoBehaviour, IClickInteractable
         if (revealed) return;
 
         revealed = true;
+
         targetLocalPosition = startLocalPosition + revealOffset;
 
-        if (hiddenPhoto != null) hiddenPhoto.SetActive(true);
+        if (focusHighlight != null)
+            focusHighlight.SetActive(false);
+
+        if (hiddenPhoto != null)
+            hiddenPhoto.SetActive(true);
+
+        PlayRevealSound();
+    }
+
+    private void PlayRevealSound()
+    {
+        if (mirrorAudioSource == null || revealSound == null)
+            return;
+
+        mirrorAudioSource.clip = revealSound;
+        mirrorAudioSource.Play();
     }
 
     public void SetFocused(bool isFocused)
