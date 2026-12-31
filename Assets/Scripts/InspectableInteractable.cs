@@ -60,6 +60,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     private bool waitingForDropImpact;
     public bool RequiresLineOfSight => requiresLineOfSight;
     private Vector3 startScale;
+    private Vector3 startWorldScale;
     private Rigidbody physicsBody;
     private Collider[] evidenceColliders;
     private EvidenceCarryController carryController => EvidenceCarryController.Instance;
@@ -70,6 +71,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
     private void Awake()
     {
         startScale = transform.localScale;
+        startWorldScale = transform.lossyScale;
         physicsBody = GetComponent<Rigidbody>();
         evidenceColliders = GetComponentsInChildren<Collider>(true);
 
@@ -239,7 +241,7 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
 
         transform.SetParent(null, true);
         transform.position = worldPosition;
-        transform.localScale = startScale;
+        transform.localScale = startWorldScale;
         SetEvidenceColliders(true);
 
         SetActiveIfAssigned(reportPanel, false);
@@ -290,13 +292,13 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
 
         transform.position = Vector3.Lerp(transform.position, targetPosition, t);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, t);
-        transform.localScale = Vector3.Lerp(transform.localScale, startScale, t);
+        transform.localScale = Vector3.Lerp(transform.localScale, startWorldScale, t);
 
         if (Vector3.Distance(transform.position, targetPosition) < 0.005f &&
             Quaternion.Angle(transform.rotation, targetRotation) < 0.5f)
         {
             transform.SetPositionAndRotation(targetPosition, targetRotation);
-            transform.localScale = startScale;
+            transform.localScale = startWorldScale;
             transform.SetParent(insertionPoint, true);
             isInserting = false;
 
@@ -325,8 +327,11 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             inspectionTarget.rotation *
             Quaternion.Euler(inspectionRotationOffset);
 
-        Vector3 targetScale =
-            startScale * inspectionScaleMultiplier;
+        Vector3 baseScale = transform.parent == null
+            ? startWorldScale
+            : startScale;
+
+        Vector3 targetScale = baseScale * inspectionScaleMultiplier;
 
         // Follow the inspection target directly.
         transform.SetPositionAndRotation(
@@ -357,7 +362,11 @@ public class InspectableInteractable : MonoBehaviour, IClickInteractable
             carryAnchor.TransformPoint(carryPositionOffset),
             carryAnchor.rotation * Quaternion.Euler(carryRotationOffset)
         );
-        transform.localScale = startScale * carryScaleMultiplier;
+        Vector3 baseScale = transform.parent == null
+            ? startWorldScale
+            : startScale;
+
+        transform.localScale = baseScale * carryScaleMultiplier;
     }
 
     private void CollectForIncineration()
