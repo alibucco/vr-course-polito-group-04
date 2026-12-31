@@ -13,6 +13,7 @@ public class PlayerCrouchController : MonoBehaviour
     [SerializeField] private float transitionSpeed = 10f;
 
     private CharacterController controller;
+    private bool crouching;
     private float standingHeight;
     private Vector3 standingCenter;
     private Vector3 standingCameraLocalPosition;
@@ -29,8 +30,11 @@ public class PlayerCrouchController : MonoBehaviour
 
     private void Update()
     {
-        bool crouching = Keyboard.current != null &&
-                         Keyboard.current.cKey.isPressed;
+        if (Keyboard.current != null &&
+            Keyboard.current.cKey.wasPressedThisFrame)
+        {
+            crouching = !crouching;
+        }
 
         float targetHeight = crouching
             ? standingHeight * crouchHeightMultiplier
